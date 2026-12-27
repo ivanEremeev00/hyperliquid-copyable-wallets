@@ -1,0 +1,39 @@
+name: Update dataset
+
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-dataset
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Rebuild the dataset
+        run: python3 scripts/update_dataset.py
+      - name: Run the tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Commit and push if anything changed
+        run: |
+          # Stage first: git diff alone does not see a new history file.
+          git add data README.md
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          day=$(python3 -c 'import json; print(json.load(open("data/wallets.json"))["updated_at"][:10])')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): daily snapshot $day"
+          git push
