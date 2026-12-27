@@ -127,7 +127,7 @@ The dataset is free to use, commercial use included, under [CC BY 4.0](LICENSE).
 - [All wallet reports](https://copy.tgharbor.fyi/wallets/)
 - [Wallet scanner](https://copy.tgharbor.fyi/scanner/): check any address, tracked or not. It reads the latest 200 fills and uses its own rules, so its verdict can differ from this list
 - [ivanEremeev00/hypertape](https://github.com/ivanEremeev00/hypertape): the open-source copy-trading engine and MCP server
-- [Request a wallet](https://github.com/ivanEremeev00/hypertape/discussions)
+- [Request a wallet check](https://github.com/ivanEremeev00/hypertape/discussions/2)
 
 The files are rebuilt every day by [`scripts/update_dataset.py`](scripts/update_dataset.py) from the [public feed](https://copy.tgharbor.fyi/feed/wallets.json).
 
