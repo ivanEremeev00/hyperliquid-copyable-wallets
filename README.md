@@ -125,6 +125,7 @@ The dataset is free to use, commercial use included, under [CC BY 4.0](LICENSE).
 ## Links
 
 - [All wallet reports](https://copy.tgharbor.fyi/wallets/)
+- [Hyperliquid copyability report, December 2026](https://copy.tgharbor.fyi/reports/hyperliquid-copyability-2026-12/)
 - [Wallet scanner](https://copy.tgharbor.fyi/scanner/): check any address, tracked or not. It reads the latest 200 fills and uses its own rules, so its verdict can differ from this list
 - [ivanEremeev00/hypertape](https://github.com/ivanEremeev00/hypertape): the open-source copy-trading engine and MCP server
 - [Request a wallet check](https://github.com/ivanEremeev00/hypertape/discussions/2)
