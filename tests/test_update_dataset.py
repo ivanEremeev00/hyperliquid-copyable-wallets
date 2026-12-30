@@ -40,6 +40,35 @@ def feed(copyable=30, filtered=10):
     }
 
 
+NEW = {
+    "copy_cost_bps_day": 8.3,
+    "copy_cost_tier": "moderate",
+    "days_in_list": 42,
+    "streak_days": 7,
+    "first_seen_date": "2026-11-27",
+}
+NO_CAPITAL_TEXT = "No capital: account value is zero, negative or unknown (filter: must be above $0)"
+
+
+def feed_v261(no_capital=()):
+    """The shape of the live v2.6.1 feed. It sends filter_code only for wallets without capital."""
+    rows = [wallet(n, turnover_30d=33.3333333333, open_positions=[], **NEW) for n in range(1, 31)]
+    filtered = [wallet(n, False, open_positions=[], **NEW) for n in range(171, 181)]
+    for row, change in zip(filtered, no_capital, strict=False):
+        row.update(change)
+    counts = {"total": 40, "swing": 15, "intraday": 15, "scalp": 10, "no_capital": len(no_capital)}
+    return {
+        "schema_version": 1,
+        "updated_at": STAMP,
+        "source": "CopyHarbor (https://copy.tgharbor.fyi)",
+        "data_ts": STAMP,
+        "counts": counts,
+        "universe_history_days": 61,
+        "wallets": rows,
+        "filtered_wallets": filtered,
+    }
+
+
 class DatasetTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -63,7 +92,8 @@ class DatasetTest(unittest.TestCase):
         self.assertEqual(
             ",".join(reader.fieldnames),
             "address,copyable,style,filter_reason,pnl_30d_usd,pnl_90d_usd,max_dd_pct,account_value_usd,"
-            "fills_per_day,median_hold_min,turnover_ratio,eligible,report_url",
+            "fills_per_day,median_hold_min,turnover_ratio,eligible,report_url,"
+            "copy_cost_bps_day,copy_cost_tier,days_in_list,streak_days,first_seen_date,filter_code,turnover_30d",
         )
         self.assertEqual([r["copyable"] for r in rows], ["true"] * 30 + ["false"] * 10)
         for group in (rows[:30], rows[30:]):
@@ -103,7 +133,7 @@ class DatasetTest(unittest.TestCase):
         self.assertTrue(text.startswith(f"# Hyperliquid Copyable Wallets Dataset (CopyHarbor)\n\n{ud.CANONICAL}\n"))
         self.assertIn(
             "Snapshot date: 2026-12-27 — 40 tracked wallets: 30 copyable (15 Swing, 15 Intraday), "
-            "10 filtered HFT/Scalp/Turnover (25.0%).",
+            "10 filtered (25.0%): 10 HFT/Scalp/Turnover, 0 no capital.",
             text,
         )
         for n in [*range(6, 31), *range(171, 181)]:
@@ -133,6 +163,134 @@ class DatasetTest(unittest.TestCase):
         self.assertIn(f"wallets/{best}/) †", text)
         self.assertNotIn(f"wallets/{second}/) †", text)
         self.assertNotIn("†", ud.render_readme(ud.normalize(feed())))
+
+    def rows(self):
+        with (self.root / "data/wallets.csv").open(newline="") as handle:
+            return list(csv.DictReader(handle))
+
+    def test_v261_feed(self):
+        ud.update(self.root, feed_v261())
+        data = json.loads((self.root / "data/wallets.json").read_text())
+        self.assertEqual(data["universe_history_days"], 61)
+        self.assertEqual(data["counts"], feed_v261()["counts"])
+        new = NEW | {"filter_code": None}
+        for w in data["wallets"] + data["filtered_wallets"]:
+            self.assertEqual({k: w[k] for k in new}, new)
+        self.assertEqual(data["wallets"][0]["turnover_30d"], 33.333333)
+        self.assertEqual(data["wallets"][0]["turnover_ratio"], 33.33)
+        for row in self.rows():
+            self.assertEqual({k: row[k] for k in new}, {k: "" if v is None else str(v) for k, v in new.items()})
+        text = (self.root / "README.md").read_text()
+        self.assertIn("| Median Hold | Copy Cost (bps/d) | Days in List |\n", text)
+        self.assertIn("| n/a | 8.3 (moderate) | 42/61 |\n", text)
+        self.assertIn("### Copy Cost & 61-Day Track Record", text)
+        self.assertIn("`turnover_30d × 7.5 / 30`", text)
+        self.assertIn(f"https://copy.tgharbor.fyi/app/?wallets=0x{30:040x}", text)
+        self.assertNotIn("no capital: the account value", text)
+        self.assertIn("[CC BY 4.0](LICENSE)", text)
+
+    def test_app_link_skips_a_wallet_that_cannot_be_followed(self):
+        best, second = (f"0x{n:040x}" for n in (30, 29))
+        text = ud.render_readme(ud.normalize(feed_v261(), {best: (False, "portfolio margin")}))
+        self.assertIn(f"/app/?wallets={second}", text)
+        self.assertNotIn(f"/app/?wallets={best}", text)
+
+    def test_no_capital(self):
+        cases = {
+            "v2.6.1 null": {"av": None, "filter_code": "no_capital", "filter_reason": NO_CAPITAL_TEXT},
+            "v2.6.1 zero": {"av": 0, "filter_code": "no_capital", "filter_reason": NO_CAPITAL_TEXT},
+            "v2.6.1 negative": {"av": -5.5, "filter_code": "no_capital", "filter_reason": NO_CAPITAL_TEXT},
+            "code only": {"filter_code": "no_capital"},
+            "null only": {"av": None},
+            "zero only": {"av": 0.0},
+            "negative only": {"av": -0.001},
+            "reason only": {"filter_reason": NO_CAPITAL_TEXT},
+        }
+        for name, change in cases.items():
+            with self.subTest(name):
+                data = ud.normalize(feed_v261([change]))
+                reasons = {w["address"]: w["ineligible_reason"] for w in data["filtered_wallets"]}
+                address = f"0x{171:040x}"
+                self.assertEqual(reasons.pop(address), "filtered: no capital")
+                self.assertEqual(set(reasons.values()), {"filtered: too fast to copy"})
+                self.assertEqual((data["counts"]["scalp"], data["counts"]["no_capital"]), (10, 1))
+                text = ud.render_readme(data)
+                self.assertIn("10 filtered (25.0%): 9 HFT/Scalp/Turnover, 1 no capital.", text)
+                self.assertIn("1 of the 10 filtered wallets has no capital", text)
+                self.assertIn("Apart from the wallets without capital, these make money", text)
+                line = next(x for x in text.splitlines() if x.startswith(f"| [`{address}`]"))
+                self.assertIn("/) | No capital: account value is zero, negative or unknown", line)
+
+        text = ud.render_readme(ud.normalize(feed_v261([{"av": 0, "filter_reason": NO_CAPITAL_TEXT}] * 10)))
+        self.assertIn("10 filtered (25.0%): 0 HFT/Scalp/Turnover, 10 no capital.", text)
+        self.assertNotIn("would struggle to get the same trades", text)
+
+    def test_older_feed_without_the_new_fields(self):
+        ud.update(self.root, feed())
+        data = json.loads((self.root / "data/wallets.json").read_text())
+        self.assertIsNone(data["universe_history_days"])
+        self.assertEqual(data["counts"]["no_capital"], 0)
+        for w in data["wallets"] + data["filtered_wallets"]:
+            self.assertEqual([w[k] for k in [*NEW, "filter_code"]], [None] * 6)
+            self.assertEqual(w["turnover_30d"], 33.333)
+        for row in self.rows():
+            self.assertEqual([row[k] for k in [*NEW, "filter_code"]], [""] * 6)
+        text = (self.root / "README.md").read_text()
+        self.assertIn("### Copy Cost & Track Record", text)
+        self.assertIn("| n/a | n/a | n/a |\n", text)
+        self.assertNotIn("None", text)
+
+    def test_garbled_new_fields_become_null(self):
+        bad = {
+            "copy_cost_bps_day": ["8.3", True, -1, float("nan"), float("inf"), 10**400, []],
+            "copy_cost_tier": ["LOW", "<b>low</b>", 1, []],
+            "days_in_list": ["42", 4.5, True, -1],
+            "streak_days": ["7", 1.5, False, -1],
+            "first_seen_date": ["2026-02-30", "27.11.2026", "=1+1", "2026-11-27\n", 20261127],
+            "filter_code": ["=cmd()", "a|b", "No Capital", "x" * 41, 7, {}],
+        }
+        for key, values in bad.items():
+            for value in values:
+                with self.subTest(key=key, value=str(value)[:20]):
+                    source = feed_v261()
+                    source["filtered_wallets"][0][key] = value
+                    rows = ud.normalize(source)["filtered_wallets"]
+                    self.assertIsNone(next(w for w in rows if w["address"] == f"0x{171:040x}")[key])
+        for value in ("61", True, -1, 6.5):
+            self.assertIsNone(ud.normalize(feed_v261() | {"universe_history_days": value})["universe_history_days"])
+
+    def test_cost_and_days_cells(self):
+        def cost(value, tier="low", turnover=0.1):
+            return ud.cost({"copy_cost_bps_day": value, "copy_cost_tier": tier, "turnover_30d": turnover})
+
+        self.assertEqual(cost(0.0), "<0.1 (low)")  # the feed rounds a small cost to 0
+        self.assertEqual(cost(0.0, turnover=0.0), "0.0 (low)")
+        self.assertEqual(cost(1234.5, "high"), "1,234.5 (high)")
+        self.assertEqual(cost(4.0, None), "4.0")
+        self.assertEqual(ud.days({"days_in_list": 0}, 61), "0/61")
+        self.assertEqual(ud.days({"days_in_list": 62}, 61), "62")
+        self.assertEqual(ud.days({"days_in_list": 5}, None), "5")
+
+    def test_untrusted_text(self):
+        evil = "=HYPERLINK(1)\r\n| x | <img src=x onerror=a()> [c](http://e.vil) `d` **e** \\| www.e.vil \u202e\x00"
+        source = feed_v261([{"filter_reason": evil}] + [{"filter_reason": f"{c}1+1"} for c in "+-@"])
+        ud.update(self.root, source)
+        rows = {r["address"]: r for r in self.rows()}
+        self.assertEqual(len(rows), 40)
+        self.assertTrue(rows[f"0x{171:040x}"]["filter_reason"].startswith("'=HYPERLINK(1) | x |"))
+        for n, sign in enumerate("+-@", 172):
+            self.assertEqual(rows[f"0x{n:040x}"]["filter_reason"], f"'{sign}1+1")
+        text = (self.root / "README.md").read_text()
+        self.assertIn(
+            "| =HYPERLINK(1) \\| x \\| &lt;img src=x onerror=a()&gt; \\[c\\](http:\\//e.vil) \\`d\\` "
+            "\\*\\*e\\*\\* \\\\\\| www\\.e.vil | $",
+            text,
+        )
+        self.assertNotRegex(text, "[\\x00\\r\\u202e]")
+        # A negative number is not a formula.
+        source["filtered_wallets"][0]["pnl_90d"] = -12.5
+        ud.update(self.root, source)
+        self.assertIn("-12.5", [r["pnl_90d_usd"] for r in self.rows()])
 
     def test_same_input_changes_nothing(self):
         self.assertEqual(len(ud.update(self.root, feed())), 4)

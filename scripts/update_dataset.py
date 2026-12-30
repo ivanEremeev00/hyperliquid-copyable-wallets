@@ -16,7 +16,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 SITE = "https://copy.tgharbor.fyi"
@@ -36,6 +36,7 @@ CANONICAL = (
 MIN_WALLETS = 10
 TOP_N = 25
 ADDRESS = re.compile(r"0x[0-9a-f]{40}")
+CODE = re.compile(r"[a-z0-9_]{1,40}")
 STYLES = {True: {"swing", "intraday"}, False: {"scalp"}}
 COLUMNS = [
     "address",
@@ -51,7 +52,17 @@ COLUMNS = [
     "turnover_ratio",
     "eligible",
     "report_url",
+    # New columns go last, so that code which reads the older ones by position keeps working.
+    "copy_cost_bps_day",
+    "copy_cost_tier",
+    "days_in_list",
+    "streak_days",
+    "first_seen_date",
+    "filter_code",
+    "turnover_30d",
 ]
+NO_CAPITAL = "no_capital"
+NO_CAPITAL_REASON = "filtered: no capital"
 
 
 class FeedError(Exception):
@@ -103,6 +114,45 @@ def number(row: dict, key: str, digits: int, scale: float = 1, required: bool = 
     return round(value * scale, digits) + 0.0  # + 0.0 turns -0.0 into 0.0
 
 
+def text(value: object) -> str | None:
+    """One line without control or invisible characters, or None if nothing is left."""
+    if not isinstance(value, str):
+        return None
+    return " ".join("".join(c if c.isprintable() else " " for c in value).split())[:300] or None
+
+
+# The fields below are optional. An older feed lacks them, and a garbled one becomes null.
+
+
+def optional_number(value: object, digits: int) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, int | float) or not 0 <= value < 1e12:
+        return None
+    return round(float(value), digits) + 0.0
+
+
+def count(value: object) -> int | None:
+    return value if type(value) is int and 0 <= value <= 1_000_000 else None
+
+
+def iso_date(value: object) -> str | None:
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        return None
+    try:
+        return date.fromisoformat(value).isoformat()
+    except ValueError:
+        return None
+
+
+def has_no_capital(row: dict) -> bool:
+    """Whether a filtered wallet has nothing to size a copy against. It can be too fast as well."""
+    return (
+        row.get("filter_code") == NO_CAPITAL
+        or row.get("av") is None
+        or row["av"] <= 0
+        or (text(row.get("filter_reason")) or "").lower().startswith("no capital")
+    )
+
+
 def parse_leaders(data: dict) -> dict[str, tuple[bool | None, str | None]]:
     """Address -> (can the hosted app follow it, why not). Accounts it has not checked lately stay unknown."""
     leaders = {}
@@ -111,7 +161,7 @@ def parse_leaders(data: dict) -> dict[str, tuple[bool | None, str | None]]:
         if str(reason).startswith("not checked"):
             eligible = None
         if isinstance(eligible, bool):
-            leaders[address] = (eligible, None if eligible else reason)
+            leaders[address] = (eligible, None if eligible else text(reason))
     return leaders
 
 
@@ -139,35 +189,47 @@ def normalize(feed: dict, leaders: dict | None = None) -> dict:
             if not ADDRESS.fullmatch(address) or address in seen:
                 raise FeedError(f"bad or repeated address: {address}")
             seen.add(address)
-            style, reason = row.get("style"), row.get("filter_reason")
+            style, reason = row.get("style"), text(row.get("filter_reason"))
             if style not in STYLES[copyable] or row.get("copyable", copyable) is not copyable:
                 raise FeedError(f"{address}: style {style!r} does not belong in this list")
-            if not copyable and not (isinstance(reason, str) and reason.strip()):
+            if not copyable and not reason:
                 raise FeedError(f"{address}: filtered without a reason")
-            eligible, why_not = (
-                leaders.get(address, (None, None)) if copyable else (False, "filtered: too fast to copy")
-            )
+            account_value = number(row, "av", 2)
+            if copyable:
+                eligible, why_not = leaders.get(address, (None, None))
+            else:
+                eligible = False
+                why_not = NO_CAPITAL_REASON if has_no_capital(row) else "filtered: too fast to copy"
+            tier, code = row.get("copy_cost_tier"), row.get("filter_code")
             out.append(
                 {
                     "address": address,
                     "copyable": copyable,
                     "style": style,
-                    "filter_reason": None if copyable else " ".join(reason.split()),
+                    "filter_reason": None if copyable else reason,
                     "pnl_30d_usd": number(row, "pnl_30d", 2, required=True),
                     "pnl_90d_usd": number(row, "pnl_90d", 2),
                     "max_dd_pct": number(row, "max_dd", 2, scale=100),
-                    "account_value_usd": number(row, "av", 2),
+                    "account_value_usd": account_value,
                     "fills_per_day": number(row, "fills_day", 1),
                     "median_hold_min": number(row, "median_hold_min", 1),
                     "turnover_ratio": number(row, "turnover_30d", 2),
                     "eligible": eligible,
                     "ineligible_reason": why_not,
                     "report_url": f"{SITE}/wallets/{address}/",
+                    "copy_cost_bps_day": optional_number(row.get("copy_cost_bps_day"), 2),
+                    "copy_cost_tier": tier if tier in ("low", "moderate", "high") else None,
+                    "days_in_list": count(row.get("days_in_list")),
+                    "streak_days": count(row.get("streak_days")),
+                    "first_seen_date": iso_date(row.get("first_seen_date")),
+                    "filter_code": code if isinstance(code, str) and CODE.fullmatch(code) else None,
+                    "turnover_30d": number(row, "turnover_30d", 6),
                 }
             )
         result[copyable] = sorted(out, key=lambda w: (-w["pnl_30d_usd"], w["address"]))
 
     kept, filtered = result[True], result[False]
+    swing, intraday = (sum(w["style"] == style for w in kept) for style in ("swing", "intraday"))
     return {
         "source": FEED_URL,
         "license": "CC-BY-4.0",
@@ -176,10 +238,19 @@ def normalize(feed: dict, leaders: dict | None = None) -> dict:
         "summary": {
             "tracked": total,
             "copyable": len(kept),
-            "swing": sum(w["style"] == "swing" for w in kept),
-            "intraday": sum(w["style"] == "intraday" for w in kept),
+            "swing": swing,
+            "intraday": intraday,
             "filtered": len(filtered),
             "filtered_share_pct": round(100 * len(filtered) / total, 1),
+        },
+        "universe_history_days": count(feed.get("universe_history_days")),
+        # The names of the feed, counted here so that they always match the rows. no_capital is a part of scalp.
+        "counts": {
+            "total": total,
+            "swing": swing,
+            "intraday": intraday,
+            "scalp": len(filtered),
+            "no_capital": sum(w["ineligible_reason"] == NO_CAPITAL_REASON for w in filtered),
         },
         "wallets": kept,
         "filtered_wallets": filtered,
@@ -191,7 +262,10 @@ def normalize(feed: dict, leaders: dict | None = None) -> dict:
 
 def render_csv(data: dict) -> str:
     def cell(value: object) -> object:
-        return {None: "", True: "true", False: "false"}[value] if value is None or isinstance(value, bool) else value
+        if value is None or isinstance(value, bool):
+            return {None: "", True: "true", False: "false"}[value]
+        # A spreadsheet runs text that starts like this as a formula. Numbers, negative ones too, stay as they are.
+        return f"'{value}" if isinstance(value, str) and value.startswith(("=", "+", "-", "@")) else value
 
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
@@ -217,21 +291,51 @@ def hold(minutes: float | None) -> str:
     return f"{minutes / 60:,.1f} h" if minutes >= 60 else f"{minutes:g} min"
 
 
+def cost(wallet: dict) -> str:
+    value, tier = wallet["copy_cost_bps_day"], wallet["copy_cost_tier"]
+    if value is None:
+        return "n/a"
+    # The feed rounds to one decimal, so 0 for a wallet that trades is small and not free.
+    shown = "<0.1" if value < 0.05 and (value or wallet["turnover_30d"]) else f"{value:,.1f}"
+    return f"{shown} ({tier})" if tier else shown
+
+
+def days(wallet: dict, history: int | None) -> str:
+    value = wallet["days_in_list"]
+    if value is None:
+        return "n/a"
+    return f"{value}/{history}" if history and history >= value else str(value)
+
+
+def markdown(value: str) -> str:
+    """Show text from the feed as plain text: no HTML, links, images, formatting or extra table cells."""
+    value = value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    value = re.sub(r"([\\`*_~|\[\]$])", r"\\\1", value)
+    # GitHub also links bare addresses.
+    return re.sub(r"(?i)\bwww\.", lambda m: m[0][:-1] + "\\.", value.replace("://", ":\\//"))
+
+
+def reason(wallet: dict) -> str:
+    """An older feed can name only the speed of a wallet that has no capital either."""
+    why = wallet["filter_reason"]
+    if wallet["ineligible_reason"] != NO_CAPITAL_REASON or why.lower().startswith("no capital"):
+        return why
+    return f"No capital: account value is zero, negative or unknown. Also: {why}"
+
+
 def link(wallet: dict) -> str:
     return f"[`{wallet['address']}`]({wallet['report_url']})"
 
 
 def table(head: list[str], rows: list[list[str]]) -> str:
-    align = [
-        "---:" if name in {"Rank", "30d PnL", "Max DD", "Fills/day", "Median Hold", "Turnover"} else "---"
-        for name in head
-    ]
+    align = ["---" if name in {"Address", "Style", "Reason"} else "---:" for name in head]
     return "\n".join(f"| {' | '.join(cells)} |" for cells in [head, align, *rows])
 
 
 def render_readme(data: dict, report_live: bool = True) -> str:
     s, day = data["summary"], data["updated_at"][:10]
     top = data["wallets"][:TOP_N]
+    history, no_capital = data["universe_history_days"], data["counts"]["no_capital"]
     top_rows = [
         [
             str(rank),
@@ -241,13 +345,15 @@ def render_readme(data: dict, report_live: bool = True) -> str:
             plain(w["max_dd_pct"], "%"),
             plain(w["fills_per_day"]),
             hold(w["median_hold_min"]),
+            cost(w),
+            days(w, history),
         ]
         for rank, w in enumerate(top, 1)
     ]
     filtered_rows = [
         [
             link(w),
-            w["filter_reason"].replace("|", "\\|"),
+            markdown(reason(w)),
             usd(w["pnl_30d_usd"]),
             plain(w["fills_per_day"]),
             hold(w["median_hold_min"]),
@@ -262,14 +368,37 @@ def render_readme(data: dict, report_live: bool = True) -> str:
         if any(w["eligible"] is False for w in top)
         else ""
     )
+    too_fast = (
+        "These wallets make money, but a follower would struggle to get the same trades at similar prices."
+        if no_capital < s["filtered"]
+        else ""
+    )
+    empty = (
+        f"{no_capital} of the {s['filtered']} filtered wallets {'has' if no_capital == 1 else 'have'} no capital: "
+        "the account value is zero, negative or unknown, so there is nothing to size a copy against. "
+        'Their reason below starts with "No capital".'
+        if no_capital
+        else ""
+    )
+    if too_fast and empty:
+        too_fast = too_fast.replace("These wallets", "Apart from the wallets without capital, these")
+    filtered_note = "\n\n".join(filter(None, [too_fast, empty]))
+    example = next((w["address"] for w in top if w["eligible"] is not False), None)
+    app = (
+        f" To set up a copy, open `{SITE}/app/?wallets=<address>`, for example "
+        f"[with one wallet from this table]({SITE}/app/?wallets={example})."
+        if example
+        else ""
+    )
+    window = f"the {history} daily lists" if history else "the daily lists"
     report = f"- [Hyperliquid copyability report, December 2026]({REPORT_URL})\n" if report_live else ""
     return f"""# Hyperliquid Copyable Wallets Dataset (CopyHarbor)
 
 {CANONICAL}
 
-This repository is a daily snapshot of the wallets behind that leaderboard: the ones slow enough to follow, and the profitable ones that are too fast.
+This repository is a daily snapshot of the wallets behind that leaderboard: the ones that trade slowly enough to be copied, and the ones filtered out because they trade too fast, turn over too much or have no capital.
 
-**Snapshot date: {day} — {s["tracked"]} tracked wallets: {s["copyable"]} copyable ({s["swing"]} Swing, {s["intraday"]} Intraday), {s["filtered"]} filtered HFT/Scalp/Turnover ({s["filtered_share_pct"]}%).**
+**Snapshot date: {day} — {s["tracked"]} tracked wallets: {s["copyable"]} copyable ({s["swing"]} Swing, {s["intraday"]} Intraday), {s["filtered"]} filtered ({s["filtered_share_pct"]}%): {s["filtered"] - no_capital} HFT/Scalp/Turnover, {no_capital} no capital.**
 
 ## Download
 
@@ -289,30 +418,38 @@ print(swing[["address", "pnl_30d_usd", "max_dd_pct", "fills_per_day"]].head(10))
 
 Sorted by 30-day PnL. Each address links to its report.
 
-{table(["Rank", "Address", "Style", "30d PnL", "Max DD", "Fills/day", "Median Hold"], top_rows)}
+{table(["Rank", "Address", "Style", "30d PnL", "Max DD", "Fills/day", "Median Hold", "Copy Cost (bps/d)", "Days in List"], top_rows)}
 {dagger}
+### Copy Cost & {f"{history}-Day " if history else ""}Track Record
+
+- **Copy cost** is the estimated fee for mirroring every trade in proportion, in basis points of equity per day: `turnover_30d × 7.5 / 30`. The 7.5 bps are the 4.5 bps Hyperliquid taker fee plus the 3 bps builder fee. Low is ≤ 5, moderate ≤ 15 and high > 15. Slippage and funding come on top.
+- **Days in list** counts on how many of {window} kept by CopyHarbor the wallet was tracked, as copyable or as filtered. It says how long the wallet has been observed, not how well it traded.
+
+Each address links to the wallet report with these figures.{app}
+
 ## Filtered Uncopyable / HFT Wallets
 
-These wallets make money, but a follower would struggle to get the same trades at similar prices.
+{filtered_note}
 
 {table(["Address", "Reason", "30d PnL", "Fills/day", "Median Hold", "Turnover"], filtered_rows)}
 
 ## Methodology
 
-A wallet is copyable when it passes all three rules:
+A wallet is copyable when it passes all four rules:
 
 | Rule | Passes | Why it matters |
 | --- | --- | --- |
 | Pace | <100 fills/day | A follower cannot keep up with hundreds of fills, and each one costs fees |
 | Holding time | >=30 min median hold | On a shorter trade, the delay in copying takes a large share of the move |
 | Turnover | <=120x 30-day volume / account value | Fees grow with volume and can eat the whole edge |
+| Capital | Account value above $0 | A copy is sized in proportion to the account value |
 
 Copyable wallets are then split by style. **Swing** means at most 30 fills a day, a median hold of at least 60 minutes, turnover up to 50x and drawdown up to 25%. The rest are **Intraday**.
 
 Read the numbers with these limits in mind:
 
 - **Fills and holding time come from a two-day sample.** `0.0` fills per day means no fills in that window. A median hold needs a position that was both opened and closed inside it, so it is often missing.
-- **A missing value does not fail a rule.** {unmeasured} of the {s["copyable"]} copyable wallets here have no measured median hold. They passed on pace and turnover only.
+- **A missing value does not fail a rule, except for the account value.** {unmeasured} of the {s["copyable"]} copyable wallets here have no measured median hold. They passed on the other rules only.
 - **This is not a random sample.** Wallets are tracked because they were already profitable, so the list says nothing about how the average Hyperliquid trader does.
 - **The list changes.** Wallets join and leave it. For a backtest, use the snapshot from the date you start at, not today's list.
 
@@ -322,7 +459,7 @@ Read the numbers with these limits in mind:
 | --- | --- |
 | `address` | Wallet address, lower case |
 | `copyable` | `true` if no rule above was broken |
-| `style` | `swing`, `intraday` or `scalp` (filtered) |
+| `style` | `swing`, `intraday` or `scalp`. The feed uses `scalp` for every filtered wallet, also for one without capital |
 | `filter_reason` | The broken rules with this wallet's figures. Empty for copyable wallets |
 | `pnl_30d_usd`, `pnl_90d_usd` | Perpetuals PnL over 30 and 90 days |
 | `max_dd_pct` | Largest 90-day drawdown of PnL, as a percentage of peak account value |
@@ -332,6 +469,15 @@ Read the numbers with these limits in mind:
 | `turnover_ratio` | 30-day volume divided by account value |
 | `eligible` | Whether CopyHarbor can follow the account now. `false` for filtered wallets, portfolio margin and accounts with too little equity. Empty if unknown |
 | `report_url` | Wallet report on CopyHarbor |
+| `copy_cost_bps_day` | Estimated fees for mirroring every trade, in basis points of equity per day |
+| `copy_cost_tier` | `low` (≤ 5), `moderate` (≤ 15) or `high` (> 15) |
+| `days_in_list` | Number of daily CopyHarbor lists with this wallet, out of `universe_history_days` in `data/wallets.json` |
+| `streak_days` | Number of lists in a row with this wallet, up to the newest one. 0 if it is not in the newest |
+| `first_seen_date` | First daily list with this wallet. On the first day of the records it means "on or before" |
+| `filter_code` | Code from the feed, such as `no_capital`. Usually empty: the feed sets it only when speed or turnover is not the main reason |
+| `turnover_30d` | Same as `turnover_ratio`, with more decimals |
+
+The new columns are empty when the feed does not have the value. In `data/wallets.json`, `counts.no_capital` is the number of filtered wallets without capital, and `ineligible_reason` says `{NO_CAPITAL_REASON}` for them.
 
 ## License and attribution
 
