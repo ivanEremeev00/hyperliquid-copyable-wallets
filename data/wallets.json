@@ -2,7 +2,7 @@
   "source": "https://copy.tgharbor.fyi/feed/wallets.json",
   "license": "CC-BY-4.0",
   "attribution": "CopyHarbor (https://copy.tgharbor.fyi)",
-  "updated_at": "2026-12-29T09:47:52Z",
+  "updated_at": "2026-12-30T03:09:05Z",
   "summary": {
     "tracked": 67,
     "copyable": 37,
@@ -10,6 +10,14 @@
     "intraday": 21,
     "filtered": 30,
     "filtered_share_pct": 44.8
+  },
+  "universe_history_days": 61,
+  "counts": {
+    "total": 67,
+    "swing": 16,
+    "intraday": 21,
+    "scalp": 30,
+    "no_capital": 0
   },
   "wallets": [
     {
@@ -26,7 +34,14 @@
       "turnover_ratio": 2.88,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x28595150c2e47d8291d994883fac8fe501efd3d8/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x28595150c2e47d8291d994883fac8fe501efd3d8/",
+      "copy_cost_bps_day": 0.7,
+      "copy_cost_tier": "low",
+      "days_in_list": 18,
+      "streak_days": 18,
+      "first_seen_date": "2026-12-12",
+      "filter_code": null,
+      "turnover_30d": 2.879908
     },
     {
       "address": "0xb7124430f4d51d93f038ac793faa46767403bc5c",
@@ -42,7 +57,14 @@
       "turnover_ratio": 15.09,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xb7124430f4d51d93f038ac793faa46767403bc5c/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xb7124430f4d51d93f038ac793faa46767403bc5c/",
+      "copy_cost_bps_day": 3.8,
+      "copy_cost_tier": "low",
+      "days_in_list": 12,
+      "streak_days": 2,
+      "first_seen_date": "2026-11-10",
+      "filter_code": null,
+      "turnover_30d": 15.089895
     },
     {
       "address": "0x4fe1b11b9eb2c9b7c09d2aca403da18eb9792548",
@@ -58,7 +80,14 @@
       "turnover_ratio": 11.17,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x4fe1b11b9eb2c9b7c09d2aca403da18eb9792548/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x4fe1b11b9eb2c9b7c09d2aca403da18eb9792548/",
+      "copy_cost_bps_day": 2.8,
+      "copy_cost_tier": "low",
+      "days_in_list": 8,
+      "streak_days": 6,
+      "first_seen_date": "2026-12-21",
+      "filter_code": null,
+      "turnover_30d": 11.16863
     },
     {
       "address": "0x029074d9ca547fcebcf95482728e0c7fb8f8e2ed",
@@ -74,7 +103,14 @@
       "turnover_ratio": 24.25,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x029074d9ca547fcebcf95482728e0c7fb8f8e2ed/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x029074d9ca547fcebcf95482728e0c7fb8f8e2ed/",
+      "copy_cost_bps_day": 6.1,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 12,
+      "streak_days": 2,
+      "first_seen_date": "2026-12-16",
+      "filter_code": null,
+      "turnover_30d": 24.250777
     },
     {
       "address": "0x025c62433ecf89ed45edf7f41bf05318204d0b2b",
@@ -90,7 +126,14 @@
       "turnover_ratio": 4.89,
       "eligible": false,
       "ineligible_reason": "portfolio margin is not supported, because its equity spans several assets",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x025c62433ecf89ed45edf7f41bf05318204d0b2b/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x025c62433ecf89ed45edf7f41bf05318204d0b2b/",
+      "copy_cost_bps_day": 1.2,
+      "copy_cost_tier": "low",
+      "days_in_list": 4,
+      "streak_days": 3,
+      "first_seen_date": "2026-12-10",
+      "filter_code": null,
+      "turnover_30d": 4.890454
     },
     {
       "address": "0x6041f881358c71d64bc9253c9ba0391df69f7d98",
@@ -106,7 +149,14 @@
       "turnover_ratio": 1.23,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x6041f881358c71d64bc9253c9ba0391df69f7d98/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x6041f881358c71d64bc9253c9ba0391df69f7d98/",
+      "copy_cost_bps_day": 0.3,
+      "copy_cost_tier": "low",
+      "days_in_list": 15,
+      "streak_days": 9,
+      "first_seen_date": "2026-11-29",
+      "filter_code": null,
+      "turnover_30d": 1.22986
     },
     {
       "address": "0x08a57ec956999eda3641ef64e513bf18899d3102",
@@ -122,7 +172,14 @@
       "turnover_ratio": 44.29,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x08a57ec956999eda3641ef64e513bf18899d3102/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x08a57ec956999eda3641ef64e513bf18899d3102/",
+      "copy_cost_bps_day": 11.1,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 3,
+      "streak_days": 3,
+      "first_seen_date": "2026-12-27",
+      "filter_code": null,
+      "turnover_30d": 44.288699
     },
     {
       "address": "0x9337ce7e633230aa6f32e3c10d0a26aedf92a82b",
@@ -138,7 +195,14 @@
       "turnover_ratio": 93.25,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x9337ce7e633230aa6f32e3c10d0a26aedf92a82b/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x9337ce7e633230aa6f32e3c10d0a26aedf92a82b/",
+      "copy_cost_bps_day": 23.3,
+      "copy_cost_tier": "high",
+      "days_in_list": 39,
+      "streak_days": 26,
+      "first_seen_date": "2026-11-15",
+      "filter_code": null,
+      "turnover_30d": 93.248965
     },
     {
       "address": "0x4494157045051687b7078a18206b43ca399dd040",
@@ -154,7 +218,14 @@
       "turnover_ratio": 15.51,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x4494157045051687b7078a18206b43ca399dd040/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x4494157045051687b7078a18206b43ca399dd040/",
+      "copy_cost_bps_day": 3.9,
+      "copy_cost_tier": "low",
+      "days_in_list": 22,
+      "streak_days": 1,
+      "first_seen_date": "2026-12-06",
+      "filter_code": null,
+      "turnover_30d": 15.509509
     },
     {
       "address": "0xd384ddec47fed92970ba3e18675202318ac22d1f",
@@ -170,7 +241,14 @@
       "turnover_ratio": 77.12,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xd384ddec47fed92970ba3e18675202318ac22d1f/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xd384ddec47fed92970ba3e18675202318ac22d1f/",
+      "copy_cost_bps_day": 19.3,
+      "copy_cost_tier": "high",
+      "days_in_list": 17,
+      "streak_days": 3,
+      "first_seen_date": "2026-12-02",
+      "filter_code": null,
+      "turnover_30d": 77.118603
     },
     {
       "address": "0x7d65d2077aea0cff472d40b9ebd759c39baafc33",
@@ -186,7 +264,14 @@
       "turnover_ratio": 18.32,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x7d65d2077aea0cff472d40b9ebd759c39baafc33/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x7d65d2077aea0cff472d40b9ebd759c39baafc33/",
+      "copy_cost_bps_day": 4.6,
+      "copy_cost_tier": "low",
+      "days_in_list": 1,
+      "streak_days": 1,
+      "first_seen_date": "2026-12-29",
+      "filter_code": null,
+      "turnover_30d": 18.323633
     },
     {
       "address": "0xb604a7e8a816c0cafa0f96a3011c3e0a78d2144f",
@@ -202,7 +287,14 @@
       "turnover_ratio": 8.08,
       "eligible": false,
       "ineligible_reason": "portfolio margin is not supported, because its equity spans several assets",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xb604a7e8a816c0cafa0f96a3011c3e0a78d2144f/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xb604a7e8a816c0cafa0f96a3011c3e0a78d2144f/",
+      "copy_cost_bps_day": 2.0,
+      "copy_cost_tier": "low",
+      "days_in_list": 6,
+      "streak_days": 1,
+      "first_seen_date": "2026-12-18",
+      "filter_code": null,
+      "turnover_30d": 8.079658
     },
     {
       "address": "0xd74da9d828888f0b128c292b0ad5a5aca43e5e32",
@@ -218,7 +310,14 @@
       "turnover_ratio": 64.62,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xd74da9d828888f0b128c292b0ad5a5aca43e5e32/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xd74da9d828888f0b128c292b0ad5a5aca43e5e32/",
+      "copy_cost_bps_day": 16.2,
+      "copy_cost_tier": "high",
+      "days_in_list": 16,
+      "streak_days": 4,
+      "first_seen_date": "2026-11-26",
+      "filter_code": null,
+      "turnover_30d": 64.62185
     },
     {
       "address": "0x36f5e448c9cf0032551e58919cf4eabefcd742c1",
@@ -234,7 +333,14 @@
       "turnover_ratio": 1.1,
       "eligible": false,
       "ineligible_reason": "portfolio margin is not supported, because its equity spans several assets",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x36f5e448c9cf0032551e58919cf4eabefcd742c1/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x36f5e448c9cf0032551e58919cf4eabefcd742c1/",
+      "copy_cost_bps_day": 0.3,
+      "copy_cost_tier": "low",
+      "days_in_list": 3,
+      "streak_days": 3,
+      "first_seen_date": "2026-12-27",
+      "filter_code": null,
+      "turnover_30d": 1.102102
     },
     {
       "address": "0xdec53aa5b5b6ec2518814061b1ec72f6a26bb5b8",
@@ -250,7 +356,14 @@
       "turnover_ratio": 4.37,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xdec53aa5b5b6ec2518814061b1ec72f6a26bb5b8/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xdec53aa5b5b6ec2518814061b1ec72f6a26bb5b8/",
+      "copy_cost_bps_day": 1.1,
+      "copy_cost_tier": "low",
+      "days_in_list": 23,
+      "streak_days": 16,
+      "first_seen_date": "2026-12-04",
+      "filter_code": null,
+      "turnover_30d": 4.371574
     },
     {
       "address": "0x9730d8c06ae2a28bada2ca793f464657e9314833",
@@ -266,7 +379,14 @@
       "turnover_ratio": 18.48,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x9730d8c06ae2a28bada2ca793f464657e9314833/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x9730d8c06ae2a28bada2ca793f464657e9314833/",
+      "copy_cost_bps_day": 4.6,
+      "copy_cost_tier": "low",
+      "days_in_list": 11,
+      "streak_days": 8,
+      "first_seen_date": "2026-11-18",
+      "filter_code": null,
+      "turnover_30d": 18.476512
     },
     {
       "address": "0xa249e2eaa1d40081700c87809fda89fd64ebb605",
@@ -282,7 +402,14 @@
       "turnover_ratio": 19.46,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xa249e2eaa1d40081700c87809fda89fd64ebb605/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xa249e2eaa1d40081700c87809fda89fd64ebb605/",
+      "copy_cost_bps_day": 4.9,
+      "copy_cost_tier": "low",
+      "days_in_list": 26,
+      "streak_days": 26,
+      "first_seen_date": "2026-12-04",
+      "filter_code": null,
+      "turnover_30d": 19.460445
     },
     {
       "address": "0xb49b7711955d872115e96b8413490f6757867a9f",
@@ -298,7 +425,14 @@
       "turnover_ratio": 22.07,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xb49b7711955d872115e96b8413490f6757867a9f/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xb49b7711955d872115e96b8413490f6757867a9f/",
+      "copy_cost_bps_day": 5.5,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 3,
+      "streak_days": 1,
+      "first_seen_date": "2026-12-12",
+      "filter_code": null,
+      "turnover_30d": 22.065301
     },
     {
       "address": "0x9cfd5c45334201f50156a923c93a4a64a857b19b",
@@ -314,7 +448,14 @@
       "turnover_ratio": 6.29,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x9cfd5c45334201f50156a923c93a4a64a857b19b/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x9cfd5c45334201f50156a923c93a4a64a857b19b/",
+      "copy_cost_bps_day": 1.6,
+      "copy_cost_tier": "low",
+      "days_in_list": 12,
+      "streak_days": 12,
+      "first_seen_date": "2026-12-18",
+      "filter_code": null,
+      "turnover_30d": 6.292124
     },
     {
       "address": "0x02650c0e46733dc67b052deae215ef3a1aae6532",
@@ -330,7 +471,14 @@
       "turnover_ratio": 33.25,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x02650c0e46733dc67b052deae215ef3a1aae6532/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x02650c0e46733dc67b052deae215ef3a1aae6532/",
+      "copy_cost_bps_day": 8.3,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 37,
+      "streak_days": 35,
+      "first_seen_date": "2026-11-22",
+      "filter_code": null,
+      "turnover_30d": 33.253514
     },
     {
       "address": "0x1fd88144411556d2dbc756a75f3e87e3b4c3c629",
@@ -346,7 +494,14 @@
       "turnover_ratio": 7.14,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x1fd88144411556d2dbc756a75f3e87e3b4c3c629/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x1fd88144411556d2dbc756a75f3e87e3b4c3c629/",
+      "copy_cost_bps_day": 1.8,
+      "copy_cost_tier": "low",
+      "days_in_list": 7,
+      "streak_days": 7,
+      "first_seen_date": "2026-12-23",
+      "filter_code": null,
+      "turnover_30d": 7.136116
     },
     {
       "address": "0x564bbf08f4c190e12fb8317776925120c8305296",
@@ -362,7 +517,14 @@
       "turnover_ratio": 4.77,
       "eligible": false,
       "ineligible_reason": "portfolio margin is not supported, because its equity spans several assets",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x564bbf08f4c190e12fb8317776925120c8305296/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x564bbf08f4c190e12fb8317776925120c8305296/",
+      "copy_cost_bps_day": 1.2,
+      "copy_cost_tier": "low",
+      "days_in_list": 1,
+      "streak_days": 1,
+      "first_seen_date": "2026-12-29",
+      "filter_code": null,
+      "turnover_30d": 4.769545
     },
     {
       "address": "0x2409b56bc79c86c494152ecf67cc3a7024cbef87",
@@ -378,7 +540,14 @@
       "turnover_ratio": 30.43,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x2409b56bc79c86c494152ecf67cc3a7024cbef87/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x2409b56bc79c86c494152ecf67cc3a7024cbef87/",
+      "copy_cost_bps_day": 7.6,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 29,
+      "streak_days": 20,
+      "first_seen_date": "2026-11-21",
+      "filter_code": null,
+      "turnover_30d": 30.431223
     },
     {
       "address": "0xef2ac5c3952a6917396e3a63eac93f4e2c692b42",
@@ -394,7 +563,14 @@
       "turnover_ratio": 45.14,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xef2ac5c3952a6917396e3a63eac93f4e2c692b42/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xef2ac5c3952a6917396e3a63eac93f4e2c692b42/",
+      "copy_cost_bps_day": 11.3,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 7,
+      "streak_days": 5,
+      "first_seen_date": "2026-12-21",
+      "filter_code": null,
+      "turnover_30d": 45.14427
     },
     {
       "address": "0xf33364a83b6002d5070ec5fa31f5d9eb93572732",
@@ -410,7 +586,14 @@
       "turnover_ratio": 19.42,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xf33364a83b6002d5070ec5fa31f5d9eb93572732/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xf33364a83b6002d5070ec5fa31f5d9eb93572732/",
+      "copy_cost_bps_day": 4.9,
+      "copy_cost_tier": "low",
+      "days_in_list": 8,
+      "streak_days": 8,
+      "first_seen_date": "2026-12-22",
+      "filter_code": null,
+      "turnover_30d": 19.423827
     },
     {
       "address": "0x56ea2d7eb44f55232d35d3d3a387a12856059bdf",
@@ -426,7 +609,14 @@
       "turnover_ratio": 4.73,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x56ea2d7eb44f55232d35d3d3a387a12856059bdf/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x56ea2d7eb44f55232d35d3d3a387a12856059bdf/",
+      "copy_cost_bps_day": 1.2,
+      "copy_cost_tier": "low",
+      "days_in_list": 6,
+      "streak_days": 6,
+      "first_seen_date": "2026-12-24",
+      "filter_code": null,
+      "turnover_30d": 4.732896
     },
     {
       "address": "0x5bdd2a75e66153634ab14f938ebcfa3695f30460",
@@ -442,7 +632,14 @@
       "turnover_ratio": 18.45,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x5bdd2a75e66153634ab14f938ebcfa3695f30460/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x5bdd2a75e66153634ab14f938ebcfa3695f30460/",
+      "copy_cost_bps_day": 4.6,
+      "copy_cost_tier": "low",
+      "days_in_list": 5,
+      "streak_days": 5,
+      "first_seen_date": "2026-12-25",
+      "filter_code": null,
+      "turnover_30d": 18.448286
     },
     {
       "address": "0xc4af0bed6e88d2d469c5566128a867aedcdcc4f1",
@@ -458,7 +655,14 @@
       "turnover_ratio": 2.25,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xc4af0bed6e88d2d469c5566128a867aedcdcc4f1/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xc4af0bed6e88d2d469c5566128a867aedcdcc4f1/",
+      "copy_cost_bps_day": 0.6,
+      "copy_cost_tier": "low",
+      "days_in_list": 32,
+      "streak_days": 19,
+      "first_seen_date": "2026-11-24",
+      "filter_code": null,
+      "turnover_30d": 2.248852
     },
     {
       "address": "0x3d97425303dc382923335758f7524a0ef1b970d5",
@@ -474,7 +678,14 @@
       "turnover_ratio": 46.62,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x3d97425303dc382923335758f7524a0ef1b970d5/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x3d97425303dc382923335758f7524a0ef1b970d5/",
+      "copy_cost_bps_day": 11.7,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 9,
+      "streak_days": 3,
+      "first_seen_date": "2026-12-17",
+      "filter_code": null,
+      "turnover_30d": 46.624316
     },
     {
       "address": "0xe84dcc9febd47c41583a7274ebbc06f2f0b12bb6",
@@ -490,7 +701,14 @@
       "turnover_ratio": 5.58,
       "eligible": false,
       "ineligible_reason": "portfolio margin is not supported, because its equity spans several assets",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xe84dcc9febd47c41583a7274ebbc06f2f0b12bb6/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xe84dcc9febd47c41583a7274ebbc06f2f0b12bb6/",
+      "copy_cost_bps_day": 1.4,
+      "copy_cost_tier": "low",
+      "days_in_list": 58,
+      "streak_days": 53,
+      "first_seen_date": "2026-10-30",
+      "filter_code": null,
+      "turnover_30d": 5.575001
     },
     {
       "address": "0xec9748bfa24a408e05705e4cf5290076c4a7e270",
@@ -506,7 +724,14 @@
       "turnover_ratio": 70.58,
       "eligible": false,
       "ineligible_reason": "portfolio margin is not supported, because its equity spans several assets",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xec9748bfa24a408e05705e4cf5290076c4a7e270/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xec9748bfa24a408e05705e4cf5290076c4a7e270/",
+      "copy_cost_bps_day": 17.6,
+      "copy_cost_tier": "high",
+      "days_in_list": 14,
+      "streak_days": 14,
+      "first_seen_date": "2026-12-16",
+      "filter_code": null,
+      "turnover_30d": 70.584472
     },
     {
       "address": "0xe28ed3bbee0bd2759c2dd9e6421d7441d2634f51",
@@ -522,7 +747,14 @@
       "turnover_ratio": 20.7,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xe28ed3bbee0bd2759c2dd9e6421d7441d2634f51/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xe28ed3bbee0bd2759c2dd9e6421d7441d2634f51/",
+      "copy_cost_bps_day": 5.2,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 30,
+      "streak_days": 3,
+      "first_seen_date": "2026-11-26",
+      "filter_code": null,
+      "turnover_30d": 20.702399
     },
     {
       "address": "0x17826e6fbdff13b2ab252d7d9ce27c90b918e8a1",
@@ -538,7 +770,14 @@
       "turnover_ratio": 9.52,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x17826e6fbdff13b2ab252d7d9ce27c90b918e8a1/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x17826e6fbdff13b2ab252d7d9ce27c90b918e8a1/",
+      "copy_cost_bps_day": 2.4,
+      "copy_cost_tier": "low",
+      "days_in_list": 40,
+      "streak_days": 35,
+      "first_seen_date": "2026-11-09",
+      "filter_code": null,
+      "turnover_30d": 9.516877
     },
     {
       "address": "0x8ee071baaff1dc9cf19b140f47853c684d495ed4",
@@ -554,7 +793,14 @@
       "turnover_ratio": 1.45,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x8ee071baaff1dc9cf19b140f47853c684d495ed4/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x8ee071baaff1dc9cf19b140f47853c684d495ed4/",
+      "copy_cost_bps_day": 0.4,
+      "copy_cost_tier": "low",
+      "days_in_list": 19,
+      "streak_days": 6,
+      "first_seen_date": "2026-11-07",
+      "filter_code": null,
+      "turnover_30d": 1.451979
     },
     {
       "address": "0x03742947bada81af6bacfbe2d54bb116bbaa892f",
@@ -570,7 +816,14 @@
       "turnover_ratio": 25.17,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x03742947bada81af6bacfbe2d54bb116bbaa892f/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x03742947bada81af6bacfbe2d54bb116bbaa892f/",
+      "copy_cost_bps_day": 6.3,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 27,
+      "streak_days": 6,
+      "first_seen_date": "2026-11-30",
+      "filter_code": null,
+      "turnover_30d": 25.171027
     },
     {
       "address": "0x521a0fb852a4ead9bc5f8bfe8394442aa02aa11e",
@@ -586,7 +839,14 @@
       "turnover_ratio": 15.98,
       "eligible": true,
       "ineligible_reason": null,
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x521a0fb852a4ead9bc5f8bfe8394442aa02aa11e/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x521a0fb852a4ead9bc5f8bfe8394442aa02aa11e/",
+      "copy_cost_bps_day": 4.0,
+      "copy_cost_tier": "low",
+      "days_in_list": 24,
+      "streak_days": 15,
+      "first_seen_date": "2026-11-26",
+      "filter_code": null,
+      "turnover_30d": 15.976007
     },
     {
       "address": "0x4eef0d714e13c23dbfb9c8aa4fd678d0d942b8e2",
@@ -602,7 +862,14 @@
       "turnover_ratio": 1.99,
       "eligible": false,
       "ineligible_reason": "portfolio margin is not supported, because its equity spans several assets",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x4eef0d714e13c23dbfb9c8aa4fd678d0d942b8e2/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x4eef0d714e13c23dbfb9c8aa4fd678d0d942b8e2/",
+      "copy_cost_bps_day": 0.5,
+      "copy_cost_tier": "low",
+      "days_in_list": 7,
+      "streak_days": 4,
+      "first_seen_date": "2026-12-21",
+      "filter_code": null,
+      "turnover_30d": 1.993764
     }
   ],
   "filtered_wallets": [
@@ -620,7 +887,14 @@
       "turnover_ratio": 296.52,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x12f5f5ce07647f5e7bf9ea054ea119d1cbb85a9b/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x12f5f5ce07647f5e7bf9ea054ea119d1cbb85a9b/",
+      "copy_cost_bps_day": 74.1,
+      "copy_cost_tier": "high",
+      "days_in_list": 14,
+      "streak_days": 8,
+      "first_seen_date": "2026-12-11",
+      "filter_code": null,
+      "turnover_30d": 296.524971
     },
     {
       "address": "0xba4a366fb9fe27eb74d1c71500380589fa89aa5d",
@@ -636,7 +910,14 @@
       "turnover_ratio": 196.31,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xba4a366fb9fe27eb74d1c71500380589fa89aa5d/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xba4a366fb9fe27eb74d1c71500380589fa89aa5d/",
+      "copy_cost_bps_day": 49.1,
+      "copy_cost_tier": "high",
+      "days_in_list": 10,
+      "streak_days": 5,
+      "first_seen_date": "2026-11-18",
+      "filter_code": null,
+      "turnover_30d": 196.311799
     },
     {
       "address": "0x9c68cd0568eb47bad36ecd8090e6c1d1396a7783",
@@ -652,7 +933,14 @@
       "turnover_ratio": 26.44,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x9c68cd0568eb47bad36ecd8090e6c1d1396a7783/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x9c68cd0568eb47bad36ecd8090e6c1d1396a7783/",
+      "copy_cost_bps_day": 6.6,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 7,
+      "streak_days": 1,
+      "first_seen_date": "2026-11-21",
+      "filter_code": null,
+      "turnover_30d": 26.443639
     },
     {
       "address": "0x591dc00caa73658b99cbd5398484cf5e833dc3d5",
@@ -668,7 +956,14 @@
       "turnover_ratio": 16.05,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x591dc00caa73658b99cbd5398484cf5e833dc3d5/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x591dc00caa73658b99cbd5398484cf5e833dc3d5/",
+      "copy_cost_bps_day": 4.0,
+      "copy_cost_tier": "low",
+      "days_in_list": 18,
+      "streak_days": 7,
+      "first_seen_date": "2026-11-27",
+      "filter_code": null,
+      "turnover_30d": 16.053953
     },
     {
       "address": "0x9b3462590c000fd968ed972cc78de2b035c4fd3c",
@@ -684,7 +979,14 @@
       "turnover_ratio": 17.47,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x9b3462590c000fd968ed972cc78de2b035c4fd3c/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x9b3462590c000fd968ed972cc78de2b035c4fd3c/",
+      "copy_cost_bps_day": 4.4,
+      "copy_cost_tier": "low",
+      "days_in_list": 8,
+      "streak_days": 2,
+      "first_seen_date": "2026-12-05",
+      "filter_code": null,
+      "turnover_30d": 17.466626
     },
     {
       "address": "0x5db839eb1bb04158e3029ccad438edc90542f5d0",
@@ -700,7 +1002,14 @@
       "turnover_ratio": 202.64,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x5db839eb1bb04158e3029ccad438edc90542f5d0/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x5db839eb1bb04158e3029ccad438edc90542f5d0/",
+      "copy_cost_bps_day": 50.7,
+      "copy_cost_tier": "high",
+      "days_in_list": 24,
+      "streak_days": 12,
+      "first_seen_date": "2026-12-02",
+      "filter_code": null,
+      "turnover_30d": 202.643066
     },
     {
       "address": "0x323f5af42fad4f877e84488b39443f42b964b88d",
@@ -716,7 +1025,14 @@
       "turnover_ratio": 148.44,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x323f5af42fad4f877e84488b39443f42b964b88d/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x323f5af42fad4f877e84488b39443f42b964b88d/",
+      "copy_cost_bps_day": 37.1,
+      "copy_cost_tier": "high",
+      "days_in_list": 11,
+      "streak_days": 4,
+      "first_seen_date": "2026-12-10",
+      "filter_code": null,
+      "turnover_30d": 148.437508
     },
     {
       "address": "0x9e7c76c94eb64683377381a88c597421ff324edf",
@@ -732,7 +1048,14 @@
       "turnover_ratio": 41.33,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x9e7c76c94eb64683377381a88c597421ff324edf/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x9e7c76c94eb64683377381a88c597421ff324edf/",
+      "copy_cost_bps_day": 10.3,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 4,
+      "streak_days": 3,
+      "first_seen_date": "2026-12-12",
+      "filter_code": null,
+      "turnover_30d": 41.329787
     },
     {
       "address": "0xf9e34df9b8d00d37cf3826d0255f124165b2e318",
@@ -748,7 +1071,14 @@
       "turnover_ratio": 154.76,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xf9e34df9b8d00d37cf3826d0255f124165b2e318/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xf9e34df9b8d00d37cf3826d0255f124165b2e318/",
+      "copy_cost_bps_day": 38.7,
+      "copy_cost_tier": "high",
+      "days_in_list": 18,
+      "streak_days": 2,
+      "first_seen_date": "2026-12-09",
+      "filter_code": null,
+      "turnover_30d": 154.759534
     },
     {
       "address": "0xccb8aae891ef4d158b0fc897e21d067904afb35c",
@@ -764,7 +1094,14 @@
       "turnover_ratio": 117.7,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xccb8aae891ef4d158b0fc897e21d067904afb35c/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xccb8aae891ef4d158b0fc897e21d067904afb35c/",
+      "copy_cost_bps_day": 29.4,
+      "copy_cost_tier": "high",
+      "days_in_list": 19,
+      "streak_days": 1,
+      "first_seen_date": "2026-12-01",
+      "filter_code": null,
+      "turnover_30d": 117.704572
     },
     {
       "address": "0x403d3b21ba8bef93b93460d7ac778c4cce52bc16",
@@ -780,7 +1117,14 @@
       "turnover_ratio": 31.28,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x403d3b21ba8bef93b93460d7ac778c4cce52bc16/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x403d3b21ba8bef93b93460d7ac778c4cce52bc16/",
+      "copy_cost_bps_day": 7.8,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 6,
+      "streak_days": 6,
+      "first_seen_date": "2026-12-24",
+      "filter_code": null,
+      "turnover_30d": 31.277793
     },
     {
       "address": "0x3923ef072f51e306f8c9b9e91adb7bc920da0dab",
@@ -796,7 +1140,14 @@
       "turnover_ratio": 65.28,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x3923ef072f51e306f8c9b9e91adb7bc920da0dab/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x3923ef072f51e306f8c9b9e91adb7bc920da0dab/",
+      "copy_cost_bps_day": 16.3,
+      "copy_cost_tier": "high",
+      "days_in_list": 4,
+      "streak_days": 4,
+      "first_seen_date": "2026-12-26",
+      "filter_code": null,
+      "turnover_30d": 65.280264
     },
     {
       "address": "0xc45966de84b39355a3714f5511198789d8c2dfbe",
@@ -812,7 +1163,14 @@
       "turnover_ratio": 25.04,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xc45966de84b39355a3714f5511198789d8c2dfbe/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xc45966de84b39355a3714f5511198789d8c2dfbe/",
+      "copy_cost_bps_day": 6.3,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 1,
+      "streak_days": 1,
+      "first_seen_date": "2026-12-29",
+      "filter_code": null,
+      "turnover_30d": 25.044733
     },
     {
       "address": "0x487c7898c8c8362cf709fd468090a457a5b7b808",
@@ -828,7 +1186,14 @@
       "turnover_ratio": 7.03,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x487c7898c8c8362cf709fd468090a457a5b7b808/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x487c7898c8c8362cf709fd468090a457a5b7b808/",
+      "copy_cost_bps_day": 1.8,
+      "copy_cost_tier": "low",
+      "days_in_list": 42,
+      "streak_days": 33,
+      "first_seen_date": "2026-11-14",
+      "filter_code": null,
+      "turnover_30d": 7.025383
     },
     {
       "address": "0x660e0670d461913ccea270fd357ce1f8bd656290",
@@ -844,7 +1209,14 @@
       "turnover_ratio": 192.37,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x660e0670d461913ccea270fd357ce1f8bd656290/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x660e0670d461913ccea270fd357ce1f8bd656290/",
+      "copy_cost_bps_day": 48.1,
+      "copy_cost_tier": "high",
+      "days_in_list": 10,
+      "streak_days": 10,
+      "first_seen_date": "2026-12-20",
+      "filter_code": null,
+      "turnover_30d": 192.374066
     },
     {
       "address": "0x4675a6d0920adb300242db2d3de125623d0e5ec5",
@@ -860,7 +1232,14 @@
       "turnover_ratio": 156.79,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x4675a6d0920adb300242db2d3de125623d0e5ec5/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x4675a6d0920adb300242db2d3de125623d0e5ec5/",
+      "copy_cost_bps_day": 39.2,
+      "copy_cost_tier": "high",
+      "days_in_list": 14,
+      "streak_days": 10,
+      "first_seen_date": "2026-12-08",
+      "filter_code": null,
+      "turnover_30d": 156.78781
     },
     {
       "address": "0x1cd311fc0d45fa4952e52d0d3db929443f0e0808",
@@ -876,7 +1255,14 @@
       "turnover_ratio": 49.86,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x1cd311fc0d45fa4952e52d0d3db929443f0e0808/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x1cd311fc0d45fa4952e52d0d3db929443f0e0808/",
+      "copy_cost_bps_day": 12.5,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 28,
+      "streak_days": 4,
+      "first_seen_date": "2026-11-15",
+      "filter_code": null,
+      "turnover_30d": 49.858954
     },
     {
       "address": "0xe72c907c89a989a65e369f8c57b24516ef6040c6",
@@ -892,7 +1278,14 @@
       "turnover_ratio": 44.56,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xe72c907c89a989a65e369f8c57b24516ef6040c6/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xe72c907c89a989a65e369f8c57b24516ef6040c6/",
+      "copy_cost_bps_day": 11.1,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 2,
+      "streak_days": 2,
+      "first_seen_date": "2026-12-28",
+      "filter_code": null,
+      "turnover_30d": 44.559777
     },
     {
       "address": "0x4a0b172b1f5bb70746c01583abcf2cb915e6e13a",
@@ -908,7 +1301,14 @@
       "turnover_ratio": 50.56,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x4a0b172b1f5bb70746c01583abcf2cb915e6e13a/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x4a0b172b1f5bb70746c01583abcf2cb915e6e13a/",
+      "copy_cost_bps_day": 12.6,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 31,
+      "streak_days": 7,
+      "first_seen_date": "2026-11-22",
+      "filter_code": null,
+      "turnover_30d": 50.562652
     },
     {
       "address": "0x82f085a87d4b41f4f8dd3073ed67d8e5ad52dfeb",
@@ -924,7 +1324,14 @@
       "turnover_ratio": 27.2,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x82f085a87d4b41f4f8dd3073ed67d8e5ad52dfeb/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x82f085a87d4b41f4f8dd3073ed67d8e5ad52dfeb/",
+      "copy_cost_bps_day": 6.8,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 25,
+      "streak_days": 4,
+      "first_seen_date": "2026-10-30",
+      "filter_code": null,
+      "turnover_30d": 27.196363
     },
     {
       "address": "0x6fde95f9f7f7e5402bdaba710baf31bbc150107e",
@@ -940,7 +1347,14 @@
       "turnover_ratio": 85.43,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x6fde95f9f7f7e5402bdaba710baf31bbc150107e/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x6fde95f9f7f7e5402bdaba710baf31bbc150107e/",
+      "copy_cost_bps_day": 21.4,
+      "copy_cost_tier": "high",
+      "days_in_list": 4,
+      "streak_days": 4,
+      "first_seen_date": "2026-12-26",
+      "filter_code": null,
+      "turnover_30d": 85.431719
     },
     {
       "address": "0x5ab8f4c10464d226f7cca2213302c7aadce455ef",
@@ -956,7 +1370,14 @@
       "turnover_ratio": 139.4,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x5ab8f4c10464d226f7cca2213302c7aadce455ef/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x5ab8f4c10464d226f7cca2213302c7aadce455ef/",
+      "copy_cost_bps_day": 34.9,
+      "copy_cost_tier": "high",
+      "days_in_list": 41,
+      "streak_days": 14,
+      "first_seen_date": "2026-11-06",
+      "filter_code": null,
+      "turnover_30d": 139.403096
     },
     {
       "address": "0xa3b04fafea87415ef93de279d5bc3a7a190064d9",
@@ -972,7 +1393,14 @@
       "turnover_ratio": 28.87,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xa3b04fafea87415ef93de279d5bc3a7a190064d9/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xa3b04fafea87415ef93de279d5bc3a7a190064d9/",
+      "copy_cost_bps_day": 7.2,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 7,
+      "streak_days": 7,
+      "first_seen_date": "2026-12-23",
+      "filter_code": null,
+      "turnover_30d": 28.87151
     },
     {
       "address": "0xae8022eb8574711c09e266ff739092e58b98d5c1",
@@ -988,7 +1416,14 @@
       "turnover_ratio": 17.05,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0xae8022eb8574711c09e266ff739092e58b98d5c1/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0xae8022eb8574711c09e266ff739092e58b98d5c1/",
+      "copy_cost_bps_day": 4.3,
+      "copy_cost_tier": "low",
+      "days_in_list": 40,
+      "streak_days": 18,
+      "first_seen_date": "2026-11-15",
+      "filter_code": null,
+      "turnover_30d": 17.050979
     },
     {
       "address": "0x723fe6e68bced0a7029d336ba84d5e08080fd5d9",
@@ -1004,7 +1439,14 @@
       "turnover_ratio": 43.43,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x723fe6e68bced0a7029d336ba84d5e08080fd5d9/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x723fe6e68bced0a7029d336ba84d5e08080fd5d9/",
+      "copy_cost_bps_day": 10.9,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 30,
+      "streak_days": 6,
+      "first_seen_date": "2026-11-06",
+      "filter_code": null,
+      "turnover_30d": 43.432068
     },
     {
       "address": "0x51a3ae53b422b6bf23393fa4c73081bd25d7f591",
@@ -1020,7 +1462,14 @@
       "turnover_ratio": 43.36,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x51a3ae53b422b6bf23393fa4c73081bd25d7f591/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x51a3ae53b422b6bf23393fa4c73081bd25d7f591/",
+      "copy_cost_bps_day": 10.8,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 25,
+      "streak_days": 4,
+      "first_seen_date": "2026-11-03",
+      "filter_code": null,
+      "turnover_30d": 43.360648
     },
     {
       "address": "0x7fd10d40f898005a3cfdbd5a366f37431118db88",
@@ -1036,7 +1485,14 @@
       "turnover_ratio": 36.82,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x7fd10d40f898005a3cfdbd5a366f37431118db88/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x7fd10d40f898005a3cfdbd5a366f37431118db88/",
+      "copy_cost_bps_day": 9.2,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 5,
+      "streak_days": 1,
+      "first_seen_date": "2026-12-24",
+      "filter_code": null,
+      "turnover_30d": 36.823288
     },
     {
       "address": "0x95dc4220b6e8be23079e55f7809ac60f514f9a0c",
@@ -1052,7 +1508,14 @@
       "turnover_ratio": 40.26,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x95dc4220b6e8be23079e55f7809ac60f514f9a0c/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x95dc4220b6e8be23079e55f7809ac60f514f9a0c/",
+      "copy_cost_bps_day": 10.1,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 32,
+      "streak_days": 20,
+      "first_seen_date": "2026-11-18",
+      "filter_code": null,
+      "turnover_30d": 40.25559
     },
     {
       "address": "0x2d143e6b43c030b7a4c35eec667bbb3c16dc7245",
@@ -1068,7 +1531,14 @@
       "turnover_ratio": 48.1,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x2d143e6b43c030b7a4c35eec667bbb3c16dc7245/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x2d143e6b43c030b7a4c35eec667bbb3c16dc7245/",
+      "copy_cost_bps_day": 12.0,
+      "copy_cost_tier": "moderate",
+      "days_in_list": 3,
+      "streak_days": 1,
+      "first_seen_date": "2026-12-17",
+      "filter_code": null,
+      "turnover_30d": 48.095416
     },
     {
       "address": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
@@ -1084,7 +1554,14 @@
       "turnover_ratio": 208.56,
       "eligible": false,
       "ineligible_reason": "filtered: too fast to copy",
-      "report_url": "https://copy.tgharbor.fyi/wallets/0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf/"
+      "report_url": "https://copy.tgharbor.fyi/wallets/0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf/",
+      "copy_cost_bps_day": 52.1,
+      "copy_cost_tier": "high",
+      "days_in_list": 22,
+      "streak_days": 15,
+      "first_seen_date": "2026-11-21",
+      "filter_code": null,
+      "turnover_30d": 208.555115
     }
   ]
 }
