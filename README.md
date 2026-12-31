@@ -4,7 +4,7 @@ CopyHarbor (https://copy.tgharbor.fyi) is a non-custodial Hyperliquid copy-tradi
 
 This repository is a daily snapshot of the wallets behind that leaderboard: the ones that trade slowly enough to be copied, and the ones filtered out because they trade too fast, turn over too much or have no capital.
 
-**Snapshot date: 2026-12-30 — 63 tracked wallets: 33 copyable (13 Swing, 20 Intraday), 30 filtered (47.6%): 30 HFT/Scalp/Turnover, 0 no capital.**
+**Snapshot date: 2026-12-31 — 62 tracked wallets: 33 copyable (14 Swing, 19 Intraday), 29 filtered (46.8%): 29 HFT/Scalp/Turnover, 0 no capital.**
 
 ## Download
 
@@ -26,38 +26,38 @@ Sorted by 30-day PnL. Each address links to its report.
 
 | Rank | Address | Style | 30d PnL | Max DD | Fills/day | Median Hold | Copy Cost (bps/d) | Days in List |
 | ---: | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | [`0x803d77ff0fc1a2be003e74e04b6bec99dc8178f0`](https://copy.tgharbor.fyi/wallets/0x803d77ff0fc1a2be003e74e04b6bec99dc8178f0/) | Intraday | $2,274,192 | 34.7% | 70.5 | n/a | 0.2 (low) | 1/62 |
-| 2 | [`0x169ba96d963e77a87dbe58922ecdcdd0f0cf3315`](https://copy.tgharbor.fyi/wallets/0x169ba96d963e77a87dbe58922ecdcdd0f0cf3315/) | Intraday | $601,329 | 9.6% | 72.9 | n/a | 2.2 (low) | 3/62 |
-| 3 | [`0x28595150c2e47d8291d994883fac8fe501efd3d8`](https://copy.tgharbor.fyi/wallets/0x28595150c2e47d8291d994883fac8fe501efd3d8/) | Swing | $494,713 | 16.5% | 0.0 | n/a | 0.7 (low) | 19/62 |
-| 4 | [`0x9c68cd0568eb47bad36ecd8090e6c1d1396a7783`](https://copy.tgharbor.fyi/wallets/0x9c68cd0568eb47bad36ecd8090e6c1d1396a7783/) | Intraday | $311,211 | 27.2% | 56.8 | n/a | 6.6 (moderate) | 8/62 |
-| 5 | [`0x6041f881358c71d64bc9253c9ba0391df69f7d98`](https://copy.tgharbor.fyi/wallets/0x6041f881358c71d64bc9253c9ba0391df69f7d98/) | Swing | $174,749 | 19.7% | 0.0 | n/a | 0.3 (low) | 16/62 |
-| 6 | [`0x591dc00caa73658b99cbd5398484cf5e833dc3d5`](https://copy.tgharbor.fyi/wallets/0x591dc00caa73658b99cbd5398484cf5e833dc3d5/) | Swing | $170,198 | 9.9% | 24.1 | n/a | 3.8 (low) | 19/62 |
-| 7 | [`0x029074d9ca547fcebcf95482728e0c7fb8f8e2ed`](https://copy.tgharbor.fyi/wallets/0x029074d9ca547fcebcf95482728e0c7fb8f8e2ed/) | Intraday | $147,735 | 31.9% | 33.9 | 8.0 h | 6.1 (moderate) | 13/62 |
-| 8 | [`0x36f5e448c9cf0032551e58919cf4eabefcd742c1`](https://copy.tgharbor.fyi/wallets/0x36f5e448c9cf0032551e58919cf4eabefcd742c1/) † | Intraday | $75,747 | 33.7% | 13.4 | 33.5 h | 0.3 (low) | 4/62 |
-| 9 | [`0x4494157045051687b7078a18206b43ca399dd040`](https://copy.tgharbor.fyi/wallets/0x4494157045051687b7078a18206b43ca399dd040/) | Intraday | $65,297 | 31.3% | 7.6 | n/a | 3.9 (low) | 23/62 |
-| 10 | [`0xb604a7e8a816c0cafa0f96a3011c3e0a78d2144f`](https://copy.tgharbor.fyi/wallets/0xb604a7e8a816c0cafa0f96a3011c3e0a78d2144f/) † | Intraday | $64,714 | 33.1% | 34.0 | 6.9 h | 1.9 (low) | 7/62 |
-| 11 | [`0xd384ddec47fed92970ba3e18675202318ac22d1f`](https://copy.tgharbor.fyi/wallets/0xd384ddec47fed92970ba3e18675202318ac22d1f/) | Intraday | $59,009 | 14.0% | 2.1 | n/a | 19.4 (high) | 18/62 |
-| 12 | [`0x7d65d2077aea0cff472d40b9ebd759c39baafc33`](https://copy.tgharbor.fyi/wallets/0x7d65d2077aea0cff472d40b9ebd759c39baafc33/) | Intraday | $38,918 | 32.1% | 23.2 | 36.8 h | 4.6 (low) | 2/62 |
-| 13 | [`0xb49b7711955d872115e96b8413490f6757867a9f`](https://copy.tgharbor.fyi/wallets/0xb49b7711955d872115e96b8413490f6757867a9f/) | Intraday | $36,418 | 30.4% | 36.6 | n/a | 5.1 (moderate) | 4/62 |
-| 14 | [`0xa249e2eaa1d40081700c87809fda89fd64ebb605`](https://copy.tgharbor.fyi/wallets/0xa249e2eaa1d40081700c87809fda89fd64ebb605/) | Swing | $31,470 | 20.2% | 3.0 | n/a | 4.8 (low) | 27/62 |
-| 15 | [`0x9cfd5c45334201f50156a923c93a4a64a857b19b`](https://copy.tgharbor.fyi/wallets/0x9cfd5c45334201f50156a923c93a4a64a857b19b/) | Swing | $30,141 | 16.8% | 1.4 | n/a | 1.6 (low) | 13/62 |
-| 16 | [`0x2409b56bc79c86c494152ecf67cc3a7024cbef87`](https://copy.tgharbor.fyi/wallets/0x2409b56bc79c86c494152ecf67cc3a7024cbef87/) † | Intraday | $25,515 | 30.4% | 58.8 | n/a | 7.6 (moderate) | 30/62 |
-| 17 | [`0xc45966de84b39355a3714f5511198789d8c2dfbe`](https://copy.tgharbor.fyi/wallets/0xc45966de84b39355a3714f5511198789d8c2dfbe/) | Intraday | $25,493 | 35.0% | 44.1 | 5.2 h | 6.3 (moderate) | 2/62 |
-| 18 | [`0x8184e8a5cfac0a0783e389b550f84a0a8bd1b567`](https://copy.tgharbor.fyi/wallets/0x8184e8a5cfac0a0783e389b550f84a0a8bd1b567/) † | Swing | $19,613 | 24.8% | 0.0 | n/a | 2.2 (low) | 28/62 |
-| 19 | [`0xf33364a83b6002d5070ec5fa31f5d9eb93572732`](https://copy.tgharbor.fyi/wallets/0xf33364a83b6002d5070ec5fa31f5d9eb93572732/) | Swing | $18,890 | 21.8% | 1.6 | n/a | 5.1 (moderate) | 9/62 |
-| 20 | [`0x1fd88144411556d2dbc756a75f3e87e3b4c3c629`](https://copy.tgharbor.fyi/wallets/0x1fd88144411556d2dbc756a75f3e87e3b4c3c629/) | Swing | $18,872 | 6.0% | 17.0 | n/a | 1.8 (low) | 8/62 |
-| 21 | [`0xef2ac5c3952a6917396e3a63eac93f4e2c692b42`](https://copy.tgharbor.fyi/wallets/0xef2ac5c3952a6917396e3a63eac93f4e2c692b42/) | Intraday | $17,281 | 32.1% | 0.0 | n/a | 11.4 (moderate) | 8/62 |
-| 22 | [`0x564bbf08f4c190e12fb8317776925120c8305296`](https://copy.tgharbor.fyi/wallets/0x564bbf08f4c190e12fb8317776925120c8305296/) † | Swing | $16,361 | 14.5% | 9.1 | n/a | 1.3 (low) | 2/62 |
-| 23 | [`0xe72c907c89a989a65e369f8c57b24516ef6040c6`](https://copy.tgharbor.fyi/wallets/0xe72c907c89a989a65e369f8c57b24516ef6040c6/) † | Swing | $15,958 | 14.1% | 22.1 | 6.5 h | 11.1 (moderate) | 3/62 |
-| 24 | [`0x27a3144d9d1acdec3b6bcef17693f7bdbc3d044b`](https://copy.tgharbor.fyi/wallets/0x27a3144d9d1acdec3b6bcef17693f7bdbc3d044b/) † | Intraday | $11,109 | 21.4% | 55.8 | n/a | 1.9 (low) | 13/62 |
-| 25 | [`0xe84dcc9febd47c41583a7274ebbc06f2f0b12bb6`](https://copy.tgharbor.fyi/wallets/0xe84dcc9febd47c41583a7274ebbc06f2f0b12bb6/) † | Intraday | $11,045 | 32.1% | 70.5 | n/a | 1.5 (low) | 59/62 |
+| 1 | [`0x803d77ff0fc1a2be003e74e04b6bec99dc8178f0`](https://copy.tgharbor.fyi/wallets/0x803d77ff0fc1a2be003e74e04b6bec99dc8178f0/) | Intraday | $2,065,451 | 34.7% | 31.8 | n/a | 0.2 (low) | 2/63 |
+| 2 | [`0x1116b5fcc070945062e8879841c29807db373d0d`](https://copy.tgharbor.fyi/wallets/0x1116b5fcc070945062e8879841c29807db373d0d/) † | Intraday | $1,567,484 | 21.6% | 0.0 | n/a | 14.2 (moderate) | 6/63 |
+| 3 | [`0x28595150c2e47d8291d994883fac8fe501efd3d8`](https://copy.tgharbor.fyi/wallets/0x28595150c2e47d8291d994883fac8fe501efd3d8/) | Swing | $599,840 | 21.8% | 0.0 | n/a | 0.8 (low) | 20/63 |
+| 4 | [`0x169ba96d963e77a87dbe58922ecdcdd0f0cf3315`](https://copy.tgharbor.fyi/wallets/0x169ba96d963e77a87dbe58922ecdcdd0f0cf3315/) | Intraday | $594,149 | 10.8% | 97.0 | n/a | 2.3 (low) | 4/63 |
+| 5 | [`0x416bf0c000935bfeb47348ed0e697098c9376730`](https://copy.tgharbor.fyi/wallets/0x416bf0c000935bfeb47348ed0e697098c9376730/) † | Intraday | $407,552 | 18.5% | 99.7 | n/a | 19.0 (high) | 1/63 |
+| 6 | [`0x9c68cd0568eb47bad36ecd8090e6c1d1396a7783`](https://copy.tgharbor.fyi/wallets/0x9c68cd0568eb47bad36ecd8090e6c1d1396a7783/) | Intraday | $198,721 | 27.2% | 26.3 | n/a | 6.6 (moderate) | 9/63 |
+| 7 | [`0x5099c7fba238d1cdf2c02693a079c5d2059b6479`](https://copy.tgharbor.fyi/wallets/0x5099c7fba238d1cdf2c02693a079c5d2059b6479/) † | Intraday | $132,804 | 33.9% | 24.8 | n/a | 8.0 (moderate) | 1/63 |
+| 8 | [`0xf3541e18b5660c9dc4906a5cd396ef1dc9295105`](https://copy.tgharbor.fyi/wallets/0xf3541e18b5660c9dc4906a5cd396ef1dc9295105/) † | Intraday | $126,801 | 33.1% | 82.7 | n/a | 8.5 (moderate) | 22/63 |
+| 9 | [`0x57125d9f4bf7cf4a6400b62b236b1e6f0995d220`](https://copy.tgharbor.fyi/wallets/0x57125d9f4bf7cf4a6400b62b236b1e6f0995d220/) | Intraday | $84,923 | 29.0% | 6.3 | n/a | 3.1 (low) | 2/63 |
+| 10 | [`0xb604a7e8a816c0cafa0f96a3011c3e0a78d2144f`](https://copy.tgharbor.fyi/wallets/0xb604a7e8a816c0cafa0f96a3011c3e0a78d2144f/) † | Intraday | $83,361 | 33.1% | 0.0 | n/a | 1.7 (low) | 8/63 |
+| 11 | [`0x4494157045051687b7078a18206b43ca399dd040`](https://copy.tgharbor.fyi/wallets/0x4494157045051687b7078a18206b43ca399dd040/) | Intraday | $68,751 | 31.5% | 3.0 | n/a | 3.8 (low) | 24/63 |
+| 12 | [`0x36f5e448c9cf0032551e58919cf4eabefcd742c1`](https://copy.tgharbor.fyi/wallets/0x36f5e448c9cf0032551e58919cf4eabefcd742c1/) † | Intraday | $48,605 | 33.7% | 19.3 | n/a | 0.3 (low) | 5/63 |
+| 13 | [`0xb49b7711955d872115e96b8413490f6757867a9f`](https://copy.tgharbor.fyi/wallets/0xb49b7711955d872115e96b8413490f6757867a9f/) | Intraday | $32,150 | 30.4% | 0.0 | n/a | 5.2 (moderate) | 5/63 |
+| 14 | [`0x85f4c4c7a0584b7a654e4aeb008ee9efad85fa73`](https://copy.tgharbor.fyi/wallets/0x85f4c4c7a0584b7a654e4aeb008ee9efad85fa73/) | Swing | $30,469 | 13.3% | 0.0 | n/a | 5.1 (moderate) | 10/63 |
+| 15 | [`0xa249e2eaa1d40081700c87809fda89fd64ebb605`](https://copy.tgharbor.fyi/wallets/0xa249e2eaa1d40081700c87809fda89fd64ebb605/) | Swing | $30,222 | 22.2% | 5.7 | n/a | 4.6 (low) | 28/63 |
+| 16 | [`0x9cfd5c45334201f50156a923c93a4a64a857b19b`](https://copy.tgharbor.fyi/wallets/0x9cfd5c45334201f50156a923c93a4a64a857b19b/) | Swing | $30,141 | 16.8% | 0.0 | n/a | 1.6 (low) | 14/63 |
+| 17 | [`0x403d3b21ba8bef93b93460d7ac778c4cce52bc16`](https://copy.tgharbor.fyi/wallets/0x403d3b21ba8bef93b93460d7ac778c4cce52bc16/) | Swing | $27,530 | 23.6% | 22.4 | n/a | 7.5 (moderate) | 8/63 |
+| 18 | [`0xc45966de84b39355a3714f5511198789d8c2dfbe`](https://copy.tgharbor.fyi/wallets/0xc45966de84b39355a3714f5511198789d8c2dfbe/) | Intraday | $23,735 | 35.0% | 0.0 | n/a | 6.3 (moderate) | 3/63 |
+| 19 | [`0xd384ddec47fed92970ba3e18675202318ac22d1f`](https://copy.tgharbor.fyi/wallets/0xd384ddec47fed92970ba3e18675202318ac22d1f/) | Swing | $23,310 | 14.2% | 0.0 | n/a | 10.5 (moderate) | 19/63 |
+| 20 | [`0x1cd311fc0d45fa4952e52d0d3db929443f0e0808`](https://copy.tgharbor.fyi/wallets/0x1cd311fc0d45fa4952e52d0d3db929443f0e0808/) | Swing | $20,127 | 13.1% | 0.0 | n/a | 5.4 (moderate) | 30/63 |
+| 21 | [`0x2409b56bc79c86c494152ecf67cc3a7024cbef87`](https://copy.tgharbor.fyi/wallets/0x2409b56bc79c86c494152ecf67cc3a7024cbef87/) † | Intraday | $19,352 | 26.5% | 33.9 | n/a | 7.3 (moderate) | 31/63 |
+| 22 | [`0xf33364a83b6002d5070ec5fa31f5d9eb93572732`](https://copy.tgharbor.fyi/wallets/0xf33364a83b6002d5070ec5fa31f5d9eb93572732/) | Intraday | $18,768 | 21.8% | 41.7 | n/a | 5.0 (low) | 10/63 |
+| 23 | [`0x4a0b172b1f5bb70746c01583abcf2cb915e6e13a`](https://copy.tgharbor.fyi/wallets/0x4a0b172b1f5bb70746c01583abcf2cb915e6e13a/) | Intraday | $14,923 | 24.5% | 53.6 | n/a | 12.3 (moderate) | 33/63 |
+| 24 | [`0x8184e8a5cfac0a0783e389b550f84a0a8bd1b567`](https://copy.tgharbor.fyi/wallets/0x8184e8a5cfac0a0783e389b550f84a0a8bd1b567/) † | Swing | $11,324 | 24.8% | 0.0 | n/a | 2.0 (low) | 29/63 |
+| 25 | [`0xa3b04fafea87415ef93de279d5bc3a7a190064d9`](https://copy.tgharbor.fyi/wallets/0xa3b04fafea87415ef93de279d5bc3a7a190064d9/) | Swing | $10,853 | 22.0% | 0.0 | n/a | 7.2 (moderate) | 9/63 |
 
 † Slow enough to copy, but CopyHarbor cannot follow this account at the moment. `ineligible_reason` in `data/wallets.json` says why.
 
-### Copy Cost & 62-Day Track Record
+### Copy Cost & 63-Day Track Record
 
 - **Copy cost** is the estimated fee for mirroring every trade in proportion, in basis points of equity per day: `turnover_30d × 7.5 / 30`. The 7.5 bps are the 4.5 bps Hyperliquid taker fee plus the 3 bps builder fee. Low is ≤ 5, moderate ≤ 15 and high > 15. Slippage and funding come on top.
-- **Days in list** counts on how many of the 62 daily lists kept by CopyHarbor the wallet was tracked, as copyable or as filtered. It says how long the wallet has been observed, not how well it traded.
+- **Days in list** counts on how many of the 63 daily lists kept by CopyHarbor the wallet was tracked, as copyable or as filtered. It says how long the wallet has been observed, not how well it traded.
 
 Each address links to the wallet report with these figures. To set up a copy, open `https://copy.tgharbor.fyi/app/?wallets=<address>`, for example [with one wallet from this table](https://copy.tgharbor.fyi/app/?wallets=0x803d77ff0fc1a2be003e74e04b6bec99dc8178f0).
 
@@ -67,36 +67,35 @@ These wallets make money, but a follower would struggle to get the same trades a
 
 | Address | Reason | 30d PnL | Fills/day | Median Hold | Turnover |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [`0x1116b5fcc070945062e8879841c29807db373d0d`](https://copy.tgharbor.fyi/wallets/0x1116b5fcc070945062e8879841c29807db373d0d/) | High-frequency / scalper: 319.0 fills/day (filter: 100 or more) | $1,567,636 | 319.0 | n/a | 56.9x |
-| [`0x000461a73d3985eef4923655782aa5d0de75c111`](https://copy.tgharbor.fyi/wallets/0x000461a73d3985eef4923655782aa5d0de75c111/) | High-frequency / scalper: 435.3 fills/day (filter: 100 or more) | $616,521 | 435.3 | 5.6 h | 16.5x |
-| [`0xba4a366fb9fe27eb74d1c71500380589fa89aa5d`](https://copy.tgharbor.fyi/wallets/0xba4a366fb9fe27eb74d1c71500380589fa89aa5d/) | High turnover: 30-day volume 181.3x account value (filter: over 120x) | $437,695 | 0.0 | n/a | 181.3x |
-| [`0x5db839eb1bb04158e3029ccad438edc90542f5d0`](https://copy.tgharbor.fyi/wallets/0x5db839eb1bb04158e3029ccad438edc90542f5d0/) | High turnover: 30-day volume 204.1x account value (filter: over 120x) | $118,295 | 31.4 | 3.7 h | 204.1x |
-| [`0xf3541e18b5660c9dc4906a5cd396ef1dc9295105`](https://copy.tgharbor.fyi/wallets/0xf3541e18b5660c9dc4906a5cd396ef1dc9295105/) | High-frequency / scalper: 344.4 fills/day (filter: 100 or more) | $99,795 | 344.4 | 17.4 h | 35.8x |
-| [`0x08a57ec956999eda3641ef64e513bf18899d3102`](https://copy.tgharbor.fyi/wallets/0x08a57ec956999eda3641ef64e513bf18899d3102/) | Short holding time: median hold 0.3m (filter: under 30m) | $95,017 | 29.2 | 0.3 min | 51.6x |
-| [`0x9337ce7e633230aa6f32e3c10d0a26aedf92a82b`](https://copy.tgharbor.fyi/wallets/0x9337ce7e633230aa6f32e3c10d0a26aedf92a82b/) | High-frequency / scalper: 167.8 fills/day (filter: 100 or more) | $94,230 | 167.8 | 2.6 h | 89.1x |
-| [`0x323f5af42fad4f877e84488b39443f42b964b88d`](https://copy.tgharbor.fyi/wallets/0x323f5af42fad4f877e84488b39443f42b964b88d/) | High turnover: 30-day volume 154.6x account value (filter: over 120x) | $81,926 | 87.6 | 12.8 h | 154.6x |
-| [`0xf9e34df9b8d00d37cf3826d0255f124165b2e318`](https://copy.tgharbor.fyi/wallets/0xf9e34df9b8d00d37cf3826d0255f124165b2e318/) | High turnover: 30-day volume 154.8x account value (filter: over 120x) | $67,023 | 0.0 | n/a | 154.8x |
-| [`0x3923ef072f51e306f8c9b9e91adb7bc920da0dab`](https://copy.tgharbor.fyi/wallets/0x3923ef072f51e306f8c9b9e91adb7bc920da0dab/) | High-frequency / scalper: 188.3 fills/day (filter: 100 or more) | $34,949 | 188.3 | 4.4 h | 80.9x |
-| [`0x487c7898c8c8362cf709fd468090a457a5b7b808`](https://copy.tgharbor.fyi/wallets/0x487c7898c8c8362cf709fd468090a457a5b7b808/) | High-frequency / scalper: 246.1 fills/day (filter: 100 or more) | $34,857 | 246.1 | 24.4 h | 6.8x |
-| [`0xa032b3cd56e42d1484a88b25828c89eb2f037703`](https://copy.tgharbor.fyi/wallets/0xa032b3cd56e42d1484a88b25828c89eb2f037703/) | High-frequency / scalper: 126.4 fills/day (filter: 100 or more), 30-day volume 188.6x account value (filter: over 120x) | $34,762 | 126.4 | n/a | 188.6x |
-| [`0x403d3b21ba8bef93b93460d7ac778c4cce52bc16`](https://copy.tgharbor.fyi/wallets/0x403d3b21ba8bef93b93460d7ac778c4cce52bc16/) | High-frequency / scalper: 149.0 fills/day (filter: 100 or more) | $34,240 | 149.0 | 3.5 h | 31.9x |
-| [`0x79bf38b6364457a32be11763ca3c8c2a658ff829`](https://copy.tgharbor.fyi/wallets/0x79bf38b6364457a32be11763ca3c8c2a658ff829/) | High-frequency / scalper: 118.4 fills/day (filter: 100 or more) | $28,849 | 118.4 | 17.1 h | 5.0x |
-| [`0x1cd311fc0d45fa4952e52d0d3db929443f0e0808`](https://copy.tgharbor.fyi/wallets/0x1cd311fc0d45fa4952e52d0d3db929443f0e0808/) | High-frequency / scalper: 117.0 fills/day (filter: 100 or more) | $24,402 | 117.0 | 40.1 min | 25.0x |
-| [`0x660e0670d461913ccea270fd357ce1f8bd656290`](https://copy.tgharbor.fyi/wallets/0x660e0670d461913ccea270fd357ce1f8bd656290/) | High-frequency / scalper: 282.3 fills/day (filter: 100 or more), median hold 9.4m (filter: under 30m), 30-day volume 193.8x account value (filter: over 120x) | $24,048 | 282.3 | 9.4 min | 193.8x |
-| [`0xc4af0bed6e88d2d469c5566128a867aedcdcc4f1`](https://copy.tgharbor.fyi/wallets/0xc4af0bed6e88d2d469c5566128a867aedcdcc4f1/) | High-frequency / scalper: 226.5 fills/day (filter: 100 or more) | $22,036 | 226.5 | n/a | 2.5x |
-| [`0x4675a6d0920adb300242db2d3de125623d0e5ec5`](https://copy.tgharbor.fyi/wallets/0x4675a6d0920adb300242db2d3de125623d0e5ec5/) | High-frequency / scalper: 355.0 fills/day (filter: 100 or more), 30-day volume 268.9x account value (filter: over 120x) | $20,106 | 355.0 | n/a | 268.9x |
-| [`0x4a0b172b1f5bb70746c01583abcf2cb915e6e13a`](https://copy.tgharbor.fyi/wallets/0x4a0b172b1f5bb70746c01583abcf2cb915e6e13a/) | High-frequency / scalper: 167.0 fills/day (filter: 100 or more) | $14,358 | 167.0 | 8.2 h | 50.1x |
-| [`0x5ab8f4c10464d226f7cca2213302c7aadce455ef`](https://copy.tgharbor.fyi/wallets/0x5ab8f4c10464d226f7cca2213302c7aadce455ef/) | High-frequency / scalper: 258.9 fills/day (filter: 100 or more), 30-day volume 138.7x account value (filter: over 120x) | $13,575 | 258.9 | 13.5 h | 138.7x |
-| [`0x82f085a87d4b41f4f8dd3073ed67d8e5ad52dfeb`](https://copy.tgharbor.fyi/wallets/0x82f085a87d4b41f4f8dd3073ed67d8e5ad52dfeb/) | Short holding time: median hold 1.0m (filter: under 30m) | $11,706 | 5.2 | 1 min | 27.2x |
-| [`0xae8022eb8574711c09e266ff739092e58b98d5c1`](https://copy.tgharbor.fyi/wallets/0xae8022eb8574711c09e266ff739092e58b98d5c1/) | Short holding time: median hold 0.0m (filter: under 30m) | $9,579 | 9.7 | 0 min | 17.0x |
-| [`0xef3d048fc644f8cce5f1b46aee95c0f8987d02a7`](https://copy.tgharbor.fyi/wallets/0xef3d048fc644f8cce5f1b46aee95c0f8987d02a7/) | High-frequency / scalper: 268.8 fills/day (filter: 100 or more), median hold 0.7m (filter: under 30m) | $8,736 | 268.8 | 0.7 min | 9.5x |
-| [`0xa582c011842e4aa4d3e3578128dd9851c5846a5c`](https://copy.tgharbor.fyi/wallets/0xa582c011842e4aa4d3e3578128dd9851c5846a5c/) | Short holding time: median hold 18.8m (filter: under 30m) | $8,594 | 69.9 | 18.8 min | 20.1x |
-| [`0x723fe6e68bced0a7029d336ba84d5e08080fd5d9`](https://copy.tgharbor.fyi/wallets/0x723fe6e68bced0a7029d336ba84d5e08080fd5d9/) | High-frequency / scalper: 101.4 fills/day (filter: 100 or more), median hold 1.0m (filter: under 30m) | $7,974 | 101.4 | 1 min | 44.2x |
-| [`0xec9748bfa24a408e05705e4cf5290076c4a7e270`](https://copy.tgharbor.fyi/wallets/0xec9748bfa24a408e05705e4cf5290076c4a7e270/) | High-frequency / scalper: 243.2 fills/day (filter: 100 or more) | $6,954 | 243.2 | 55.6 min | 74.0x |
-| [`0x16f1195cae5d500c7d8f419e3b15185a14470cbf`](https://copy.tgharbor.fyi/wallets/0x16f1195cae5d500c7d8f419e3b15185a14470cbf/) | High-frequency / scalper: 420.6 fills/day (filter: 100 or more) | $5,307 | 420.6 | 33 min | 45.2x |
-| [`0x95dc4220b6e8be23079e55f7809ac60f514f9a0c`](https://copy.tgharbor.fyi/wallets/0x95dc4220b6e8be23079e55f7809ac60f514f9a0c/) | High-frequency / scalper: 327.9 fills/day (filter: 100 or more), median hold 5.5m (filter: under 30m) | $2,112 | 327.9 | 5.5 min | 44.5x |
-| [`0x0b1c3722b601d811edc9fff00320a33cb78d83f0`](https://copy.tgharbor.fyi/wallets/0x0b1c3722b601d811edc9fff00320a33cb78d83f0/) | High-frequency / scalper: 126.7 fills/day (filter: 100 or more) | $1,552 | 126.7 | 6.3 h | 48.6x |
-| [`0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf`](https://copy.tgharbor.fyi/wallets/0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf/) | High turnover: 30-day volume 204.8x account value (filter: over 120x) | $0 | 0.0 | n/a | 204.8x |
+| [`0xda3768e9299e1fd81708ec030dac5ea37125f7b5`](https://copy.tgharbor.fyi/wallets/0xda3768e9299e1fd81708ec030dac5ea37125f7b5/) | High-frequency / scalper: 225.7 fills/day (filter: 100 or more) | $4,316,019 | 225.7 | 5.9 h | 10.0x |
+| [`0xb7124430f4d51d93f038ac793faa46767403bc5c`](https://copy.tgharbor.fyi/wallets/0xb7124430f4d51d93f038ac793faa46767403bc5c/) | High-frequency / scalper: 414.3 fills/day (filter: 100 or more) | $223,199 | 414.3 | 49.3 min | 17.2x |
+| [`0x9b3462590c000fd968ed972cc78de2b035c4fd3c`](https://copy.tgharbor.fyi/wallets/0x9b3462590c000fd968ed972cc78de2b035c4fd3c/) | High-frequency / scalper: 392.0 fills/day (filter: 100 or more) | $144,793 | 392.0 | n/a | 15.9x |
+| [`0x591dc00caa73658b99cbd5398484cf5e833dc3d5`](https://copy.tgharbor.fyi/wallets/0x591dc00caa73658b99cbd5398484cf5e833dc3d5/) | Short holding time: median hold 1.0m (filter: under 30m) | $140,500 | 85.6 | 1 min | 18.2x |
+| [`0x5db839eb1bb04158e3029ccad438edc90542f5d0`](https://copy.tgharbor.fyi/wallets/0x5db839eb1bb04158e3029ccad438edc90542f5d0/) | High turnover: 30-day volume 203.0x account value (filter: over 120x) | $108,192 | 29.9 | 3.7 h | 203.0x |
+| [`0x1eade926f85b910cc558c6f014ca65bf7f0f9f72`](https://copy.tgharbor.fyi/wallets/0x1eade926f85b910cc558c6f014ca65bf7f0f9f72/) | High-frequency / scalper: 390.5 fills/day (filter: 100 or more) | $94,523 | 390.5 | 21.6 h | 15.4x |
+| [`0x029074d9ca547fcebcf95482728e0c7fb8f8e2ed`](https://copy.tgharbor.fyi/wallets/0x029074d9ca547fcebcf95482728e0c7fb8f8e2ed/) | High-frequency / scalper: 108.3 fills/day (filter: 100 or more) | $92,668 | 108.3 | 2.6 h | 24.9x |
+| [`0x9337ce7e633230aa6f32e3c10d0a26aedf92a82b`](https://copy.tgharbor.fyi/wallets/0x9337ce7e633230aa6f32e3c10d0a26aedf92a82b/) | High-frequency / scalper: 246.7 fills/day (filter: 100 or more) | $79,933 | 246.7 | 4.6 h | 80.3x |
+| [`0xf9e34df9b8d00d37cf3826d0255f124165b2e318`](https://copy.tgharbor.fyi/wallets/0xf9e34df9b8d00d37cf3826d0255f124165b2e318/) | High turnover: 30-day volume 158.0x account value (filter: over 120x) | $66,419 | 0.0 | n/a | 158.0x |
+| [`0x323f5af42fad4f877e84488b39443f42b964b88d`](https://copy.tgharbor.fyi/wallets/0x323f5af42fad4f877e84488b39443f42b964b88d/) | High turnover: 30-day volume 169.5x account value (filter: over 120x) | $61,657 | 99.9 | 9.5 h | 169.5x |
+| [`0xd74da9d828888f0b128c292b0ad5a5aca43e5e32`](https://copy.tgharbor.fyi/wallets/0xd74da9d828888f0b128c292b0ad5a5aca43e5e32/) | High-frequency / scalper: 191.7 fills/day (filter: 100 or more) | $59,954 | 191.7 | n/a | 64.1x |
+| [`0x79bf38b6364457a32be11763ca3c8c2a658ff829`](https://copy.tgharbor.fyi/wallets/0x79bf38b6364457a32be11763ca3c8c2a658ff829/) | High-frequency / scalper: 334.0 fills/day (filter: 100 or more) | $48,245 | 334.0 | 19.0 h | 6.5x |
+| [`0x487c7898c8c8362cf709fd468090a457a5b7b808`](https://copy.tgharbor.fyi/wallets/0x487c7898c8c8362cf709fd468090a457a5b7b808/) | High-frequency / scalper: 142.0 fills/day (filter: 100 or more) | $33,512 | 142.0 | 23.6 h | 7.0x |
+| [`0xd0b1b1b4f84951d9495274cfc23a0970a74371af`](https://copy.tgharbor.fyi/wallets/0xd0b1b1b4f84951d9495274cfc23a0970a74371af/) | High-frequency / scalper: 351.6 fills/day (filter: 100 or more) | $27,343 | 351.6 | n/a | 14.4x |
+| [`0x1fd88144411556d2dbc756a75f3e87e3b4c3c629`](https://copy.tgharbor.fyi/wallets/0x1fd88144411556d2dbc756a75f3e87e3b4c3c629/) | High-frequency / scalper: 121.2 fills/day (filter: 100 or more), median hold 4.9m (filter: under 30m) | $23,341 | 121.2 | 4.9 min | 8.8x |
+| [`0x660e0670d461913ccea270fd357ce1f8bd656290`](https://copy.tgharbor.fyi/wallets/0x660e0670d461913ccea270fd357ce1f8bd656290/) | High-frequency / scalper: 449.6 fills/day (filter: 100 or more), median hold 10.9m (filter: under 30m), 30-day volume 189.0x account value (filter: over 120x) | $21,061 | 449.6 | 10.9 min | 189.0x |
+| [`0x723fe6e68bced0a7029d336ba84d5e08080fd5d9`](https://copy.tgharbor.fyi/wallets/0x723fe6e68bced0a7029d336ba84d5e08080fd5d9/) | Short holding time: median hold 1.0m (filter: under 30m) | $19,431 | 92.1 | 1 min | 42.1x |
+| [`0xc4af0bed6e88d2d469c5566128a867aedcdcc4f1`](https://copy.tgharbor.fyi/wallets/0xc4af0bed6e88d2d469c5566128a867aedcdcc4f1/) | High-frequency / scalper: 387.7 fills/day (filter: 100 or more) | $18,120 | 387.7 | n/a | 2.5x |
+| [`0x4675a6d0920adb300242db2d3de125623d0e5ec5`](https://copy.tgharbor.fyi/wallets/0x4675a6d0920adb300242db2d3de125623d0e5ec5/) | High-frequency / scalper: 109.4 fills/day (filter: 100 or more), 30-day volume 253.0x account value (filter: over 120x) | $16,168 | 109.4 | n/a | 253.0x |
+| [`0x91344baffce7b403d57a6d7260f500a4d501f73b`](https://copy.tgharbor.fyi/wallets/0x91344baffce7b403d57a6d7260f500a4d501f73b/) | High-frequency / scalper: 436.9 fills/day (filter: 100 or more), median hold 0.9m (filter: under 30m) | $15,964 | 436.9 | 0.9 min | 20.8x |
+| [`0x5ab8f4c10464d226f7cca2213302c7aadce455ef`](https://copy.tgharbor.fyi/wallets/0x5ab8f4c10464d226f7cca2213302c7aadce455ef/) | High-frequency / scalper: 289.3 fills/day (filter: 100 or more), 30-day volume 135.9x account value (filter: over 120x) | $13,815 | 289.3 | 1.5 h | 135.9x |
+| [`0x82f085a87d4b41f4f8dd3073ed67d8e5ad52dfeb`](https://copy.tgharbor.fyi/wallets/0x82f085a87d4b41f4f8dd3073ed67d8e5ad52dfeb/) | High-frequency / scalper: 109.1 fills/day (filter: 100 or more), median hold 0.2m (filter: under 30m) | $11,957 | 109.1 | 0.2 min | 28.2x |
+| [`0xae8022eb8574711c09e266ff739092e58b98d5c1`](https://copy.tgharbor.fyi/wallets/0xae8022eb8574711c09e266ff739092e58b98d5c1/) | Short holding time: median hold 0.0m (filter: under 30m) | $9,951 | 26.6 | 0 min | 17.1x |
+| [`0x51a3ae53b422b6bf23393fa4c73081bd25d7f591`](https://copy.tgharbor.fyi/wallets/0x51a3ae53b422b6bf23393fa4c73081bd25d7f591/) | High-frequency / scalper: 475.6 fills/day (filter: 100 or more) | $7,004 | 475.6 | 1.4 h | 68.2x |
+| [`0xe2fd082c60f82799803ef5e6095e46f4c57ee184`](https://copy.tgharbor.fyi/wallets/0xe2fd082c60f82799803ef5e6095e46f4c57ee184/) | High-frequency / scalper: 318.4 fills/day (filter: 100 or more), median hold 9.3m (filter: under 30m) | $3,693 | 318.4 | 9.3 min | 30.9x |
+| [`0x95dc4220b6e8be23079e55f7809ac60f514f9a0c`](https://copy.tgharbor.fyi/wallets/0x95dc4220b6e8be23079e55f7809ac60f514f9a0c/) | High-frequency / scalper: 141.1 fills/day (filter: 100 or more) | $2,088 | 141.1 | n/a | 44.4x |
+| [`0xea0594728a9de43d8c48a88e92d981ee0c375032`](https://copy.tgharbor.fyi/wallets/0xea0594728a9de43d8c48a88e92d981ee0c375032/) | High-frequency / scalper: 218.0 fills/day (filter: 100 or more) | $2,021 | 218.0 | 9.7 h | 43.4x |
+| [`0x0b1c3722b601d811edc9fff00320a33cb78d83f0`](https://copy.tgharbor.fyi/wallets/0x0b1c3722b601d811edc9fff00320a33cb78d83f0/) | High-frequency / scalper: 223.1 fills/day (filter: 100 or more) | $1,051 | 223.1 | 3.1 h | 51.2x |
+| [`0x2d143e6b43c030b7a4c35eec667bbb3c16dc7245`](https://copy.tgharbor.fyi/wallets/0x2d143e6b43c030b7a4c35eec667bbb3c16dc7245/) | High-frequency / scalper: 223.3 fills/day (filter: 100 or more) | $218 | 223.3 | 55.6 min | 53.9x |
 
 ## Methodology
 
@@ -114,7 +113,7 @@ Copyable wallets are then split by style. **Swing** means at most 30 fills a day
 Read the numbers with these limits in mind:
 
 - **Fills and holding time come from a two-day sample.** `0.0` fills per day means no fills in that window. A median hold needs a position that was both opened and closed inside it, so it is often missing.
-- **A missing value does not fail a rule, except for the account value.** 25 of the 33 copyable wallets here have no measured median hold. They passed on the other rules only.
+- **A missing value does not fail a rule, except for the account value.** 30 of the 33 copyable wallets here have no measured median hold. They passed on the other rules only.
 - **This is not a random sample.** Wallets are tracked because they were already profitable, so the list says nothing about how the average Hyperliquid trader does.
 - **The list changes.** Wallets join and leave it. For a backtest, use the snapshot from the date you start at, not today's list.
 
